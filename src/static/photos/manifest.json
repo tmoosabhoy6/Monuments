@@ -1131,23 +1131,5 @@
     "h": 682
    }
   ]
- },
- "palos-hills": {
-  "cap": "Palos Hills, lit at night",
-  "alt": "Stone-look monument with a sweeping top reading Palos Hills, pride in progress, lit at night",
-  "tags": "lit",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2026/08/Screenshot-2026-08-24-at-3.47.52-PM.png",
-  "files": [
-   {
-    "file": "palos-hills-560.avif",
-    "w": 560,
-    "h": 409
-   },
-   {
-    "file": "palos-hills-1024.avif",
-    "w": 1024,
-    "h": 747
-   }
-  ]
  }
 }

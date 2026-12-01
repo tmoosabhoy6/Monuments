@@ -17,7 +17,7 @@ every page except the sign sketcher at `/design/`, which still follows SPEC §6 
 1. Brand colors: sign green `#1F4A3A` with gold `#B8922E` (the owner chose green and gold on 2026-11-27;
    it replaces "one accent"). Everything else neutral. Errors use ink and weight, never red.
 2. No stock illustration style. Imagery is the photographs, the illustrated signs made by
-   `scripts/lib/sign-art.js`, and the elevation drawing in the sketcher. Photographs are those in `src/static/photos/` (taken from impactsigns.com on the owner's instruction; the right
+   `scripts/lib/sign-art.js`, and the elevation drawing in the sketcher. Photographs are those in `src/static/photos/` (the owner's `gallery/` photographs, 2026-12-01; the right
    to publish them is an unconfirmed config value, `photo_source`, which blocks the production build).
    Monument signs only: no plaques, lobby signs or letters on buildings.
 3. Type does the heavy lifting; drawings support the words.

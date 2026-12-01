@@ -347,8 +347,9 @@ repository root, with six numbered changes and the HDU text.
 
 - Photographs: all `gallery/` screenshots are converted to AVIF (560 and up to 1024 wide) with
   captions, alt text and filter tags in `src/static/photos/manifest.json`; the impactsigns.com set is
-  removed from the site. Kept: the Palos Hills night photograph, for the illuminated-face upgrade only
-  (no new photograph shows a lit sign); it is not in the gallery. Left out: Five Star Espresso Lounge
+  removed from the site. The illuminated-face upgrade is pictured by a drawing (`src/partials/lit.html`)
+  since no photograph shows a lit sign; the owner asked for the last impactsigns.com photograph
+  (Palos Hills at night) to be removed. Left out: Five Star Espresso Lounge
   (6.36.48), lettering on a building, which CLAUDE.md rules out. The gallery holds 66, top picks first;
   filters are now Faux stone, Brick look, Pillars, Raised letters, In the shop. The root copies stay
   where the owner put them; the build reads `gallery/` through the manifest.

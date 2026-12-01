@@ -229,11 +229,10 @@ function marquee(arg = '') {
   return `<div class="marquee marquee-${dir}" data-marquee><ul class="marquee-track">${ids.map((id, i) => item(id, i, false)).join('')}${ids.map((id, i) => item(id, i, true)).join('')}</ul></div>`;
 }
 // The owner's gallery photographs (2026-12-01). The owner's top picks lead, then the rest in the
-// order they were sent. Palos Hills is the one lit photograph; it pictures the illuminated-face
-// upgrade only and stays out of the gallery.
+// order they were sent.
 const TOP_PICKS = ['townes-mount-hermon', 'hoffman-dimuzio', 'american-refining', 'gallatin-center', 'ryland-law', 'cvach-financial', 'chelten',
   'breezy-hill', 'pioneer-creek', 'the-palms', 'north-george-street', 'david-goldie-diamond', 'silon', 'spring-meadow'];
-const NOT_IN_GALLERY = ['palos-hills'];
+const NOT_IN_GALLERY = [];
 const GALLERY_ORDER = [...TOP_PICKS, ...Object.keys(photos).filter((id) => !TOP_PICKS.includes(id) && !NOT_IN_GALLERY.includes(id))];
 for (const id of [...TOP_PICKS, ...NOT_IN_GALLERY]) if (!photos[id]) fail(`unknown photo ${id}`);
 const GROUPS = [['stone', 'Faux stone'], ['brick', 'Brick look'], ['pillars', 'Pillars'], ['letters', 'Raised letters'], ['shop', 'In the shop']]

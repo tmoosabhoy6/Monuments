@@ -35,7 +35,7 @@ Routed HDU monument signs, single- or double-sided; upgrades are faux stone, met
 letters, an illuminated face and an LED screen. 4 to 6 weeks for production and delivery
 after proof approval, depending on the monument. Optional installation nationwide. Open: business
 name and contact details, deposit amount, most prices, the right to publish the photographs (the
-owner's gallery, plus one lit photograph from impactsigns.com).
+owner's gallery).
 
 ## Capabilities and Constraints
 

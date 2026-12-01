@@ -18,7 +18,7 @@
   "permit_statement": { "value": "", "confirmed": false },
   "other_shops_share": { "value": "less than 2%", "confirmed": false },
   "design_deposit": { "value": "a small deposit", "confirmed": false },
-  "photo_source": { "value": "Photographs supplied by the owner in gallery/ (2026-12-01); one lit photograph (Palos Hills) still from impactsigns.com. Confirm the right to publish them before launch.", "confirmed": false },
+  "photo_source": { "value": "Photographs supplied by the owner in gallery/ (2026-12-01). Confirm the right to publish them before launch.", "confirmed": false },
   "privacy_text": { "value": "We use the details you give us only to quote, draw, build, deliver and install your sign, and to take payment. We do not sell them. Payments are handled by Stripe; we never see your card number.", "confirmed": false },
 
   "features": {
