@@ -372,7 +372,13 @@ repository root, with six numbered changes and the HDU text.
 - `lead_time` is "4 to 6 weeks" everywhere it was "four to five weeks".
 - Products: "What is a routed HDU monument sign?" with the owner's text; the Q&A answer "What is HDU?"
   follows it.
-- Checks: 33/33 unit, 15/15 browser, rules, size, scroll, accessibility audit. Not deployed.
+- Checks: 33/33 unit, 15/15 browser, rules, size, scroll, accessibility audit.
+- Deployed 2026-12-01 on the owner's instruction: D1 migration 0002 applied remotely (adds the
+  `callbacks` table only), then the bundled Worker (`wrangler.bundled.jsonc`), version
+  f3b213b0-78e9-4883-8d04-ccfabd57f4fd, 7.3 MB upload, 5.1 MB gzipped. Live checks: all 11 pages
+  200, unknown paths 404, photos served as AVIF, the old Palos Hills photo 404, no console errors on
+  Home, About, Process, Products, Pricing and Gallery at desktop and phone width. A call-back sent
+  without a Turnstile token is refused (403), as designed; a real submission was not made.
 
 ## Skills used (SPEC §13)
 
