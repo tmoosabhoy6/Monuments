@@ -367,7 +367,7 @@ repository root, with six numbered changes and the HDU text.
   design" (owner to confirm whether a deposit is still taken and when).
 - Call to action (`src/partials/call.html`) on Home, About and Process: the owner's sentence, a call
   button and a "Leave your number" form (name, phone, best time). It posts `type: "callback"` to
-  `/api/requests`; the Worker saves it and emails the business only. Needs D1 migration
+  `/api/requests`; the Worker saves it in a new `callbacks` table (the requests table is untouched) and emails the business only. Needs D1 migration
   `worker/migrations/0002_callback_requests.sql` applied before deploying.
 - `lead_time` is "4 to 6 weeks" everywhere it was "four to five weeks".
 - Products: "What is a routed HDU monument sign?" with the owner's text; the Q&A answer "What is HDU?"

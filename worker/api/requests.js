@@ -41,7 +41,10 @@ export async function create(request, env, ctx) {
   const reference = newReference();
   const d = v.data;
   const lighting = v.design ? v.design.lighting : false;
-  await env.DB.prepare(
+  if (v.type === 'callback') {
+    await env.DB.prepare('INSERT INTO callbacks (id, reference, created_at, name, phone, fields) VALUES (?1, ?2, ?3, ?4, ?5, ?6)')
+      .bind(id, reference, new Date().toISOString(), d.name, d.phone, JSON.stringify(d)).run();
+  } else await env.DB.prepare(
     `INSERT INTO requests (id, reference, type, created_at, name, email, phone, organization, zip, fields, design, files, lighting)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)`,
   ).bind(id, reference, v.type, new Date().toISOString(), d.name, d.email, d.phone, d.organization, d.zip,

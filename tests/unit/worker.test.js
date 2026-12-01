@@ -153,11 +153,11 @@ test('requests: a call-back request needs only a name and a phone number, and em
   const env = fullEnv();
   const r = await call(env, 'POST', '/api/requests', cb());
   assert.equal(r.status, 200);
-  const row = env.DB._db.prepare('SELECT * FROM requests').get();
-  assert.equal(row.type, 'callback');
+  const row = env.DB._db.prepare('SELECT * FROM callbacks').get();
+  assert.equal(row.reference, r.data.reference);
   assert.equal(row.phone, '(555) 010-0123');
-  assert.equal(row.email, '');
   assert.equal(JSON.parse(row.fields).time, 'Weekday mornings');
+  assert.equal(env.DB._db.prepare('SELECT count(*) AS n FROM requests').get().n, 0, 'the requests table is untouched');
   assert.equal(sent.length, 1, 'no confirmation email: there is no address to send it to');
   assert.equal(sent[0].subject, `New call-back request: Pat Lee, ${r.data.reference}`);
   assert.match(sent[0].text, /Phone: \(555\) 010-0123\nBest time to call: Weekday mornings/);
