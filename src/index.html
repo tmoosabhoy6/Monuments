@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 {{> head}}
-{{@preload:indian-head-park|(min-width: 900px) 40vw, 80vw}}
+{{@preload:townes-mount-hermon|(min-width: 900px) 40vw, 80vw}}
 {{@jsonld}}
 </head>
 <body data-page="home">
@@ -23,31 +23,14 @@
           <li>{{> icon-map}}<span>Optional installation nationwide</span></li>
         </ul>
       </div>
-      <div class="deck-wrap">
-        <div class="deck" data-deck>
-          <figure class="deck-card" data-pos="0" data-cap="{{@cap:indian-head-park}}">{{@photo:indian-head-park|(min-width: 900px) 40vw, 80vw|first}}</figure>
-          <figure class="deck-card" data-pos="1" data-cap="{{@cap:yorktown-welcome}}">{{@photo:yorktown-welcome|(min-width: 900px) 40vw, 80vw|eager}}</figure>
-          <figure class="deck-card" data-pos="2" data-cap="{{@cap:willow-hill}}">{{@photo:willow-hill|(min-width: 900px) 40vw, 80vw|eager}}</figure>
-          <figure class="deck-card" data-pos="3" data-cap="{{@cap:high-prairie}}">{{@photo:high-prairie|(min-width: 900px) 40vw, 80vw|eager}}</figure>
-          <figure class="deck-card" data-pos="4" data-cap="{{@cap:saint-edmund}}">{{@photo:saint-edmund|(min-width: 900px) 40vw, 80vw|}}</figure>
-          <figure class="deck-card" data-pos="5" data-cap="{{@cap:burhani-park}}">{{@photo:burhani-park|(min-width: 900px) 40vw, 80vw|}}</figure>
-          <figure class="deck-card" data-pos="6" data-cap="{{@cap:templeton-reserve}}">{{@photo:templeton-reserve|(min-width: 900px) 40vw, 80vw|}}</figure>
-        </div>
-        <div class="deck-bar">
-          <p class="deck-plate"><span data-deck-cap>{{@cap:indian-head-park}}</span><span class="deck-count" data-deck-count>1 / 7</span></p>
-          <div class="deck-nav">
-            <button type="button" class="round-btn is-prev" data-deck-prev aria-label="Previous photograph">{{> icon-arrow}}</button>
-            <button type="button" class="round-btn" data-deck-next aria-label="Next photograph">{{> icon-arrow}}</button>
-          </div>
-        </div>
-      </div>
+      {{@deck:(min-width: 900px) 40vw, 80vw|townes-mount-hermon|hoffman-dimuzio|american-refining|gallatin-center|ryland-law|cvach-financial|chelten|breezy-hill|pioneer-creek|the-palms|north-george-street|david-goldie-diamond|silon|spring-meadow}}
     </div>
   </section>
 
   <section class="marquees" aria-labelledby="work-title">
     <h2 class="visually-hidden" id="work-title">Monument signs we have made</h2>
-    {{@marquee:left|yorktown-apartments|tekserve-dark|fair-hill|palos-hills|tekserve-cream|baycrest|elm-creek|hyatt}}
-    {{@marquee:right|saint-edmund-side|smucker|ophelia-inlet|high-prairie-night|police-department|yorktown-letters|address-monument|st-john}}
+    {{@marquee:left|belmont-college|grove-park|village-of-hampshire|hawks-nest|mapleton-lane|branch-funeral-home|sweden-village|hickory-lake}}
+    {{@marquee:right|annapolis-enclave|fox-chase|brookwood|il-villaggio|geneva-park|triple-t|angola-beach|colonial-williamsburg}}
   </section>
 
   <section class="section section-mist" aria-labelledby="share-title">
@@ -56,7 +39,7 @@
         <h2 class="display-2" id="share-title" data-reveal="lines"><span class="line"><span>Most sign shops make</span></span> <span class="line"><span>every kind of sign.</span></span> <span class="line"><span>We make one.</span></span></h2>
         <p data-reveal>Banners, vehicle wraps, storefronts, window lettering. At a shop like that, monuments are {{other_shops_share}} of the business. We only focus on monuments, and we only create monuments.</p>
         <p data-reveal class="d1">That is why we are the best in the field, and why your sign comes out right.</p>
-        <p class="actions d2" data-reveal><a class="text-link" href="/about/"><span>Why we only do monuments</span>{{> icon-arrow}}</a></p>
+        <p class="actions d2" data-reveal><a class="text-link" href="/about/"><span>About us</span>{{> icon-arrow}}</a></p>
       </div>
       <div class="share-boards" data-reveal="tiles">
         <div class="board board-them">
@@ -77,19 +60,21 @@
     <div class="wrap">
       <div class="head-row">
         <div class="section-head">
-          <h2 id="process-title" data-reveal="lines"><span class="line"><span>Five steps from an idea</span></span> <span class="line"><span>to your sign.</span></span></h2>
+          <h2 id="process-title" data-reveal="lines"><span class="line"><span>From idea to your monument sign:</span></span> <span class="line"><span>5 simple steps</span></span></h2>
         </div>
         <a class="text-link" href="/process/" data-reveal><span>See the whole process</span>{{> icon-arrow}}</a>
       </div>
       <ol class="steps" data-reveal="stagger">
-        <li class="step"><span class="step-n" aria-hidden="true">1</span><h3><span class="visually-hidden">Step 1: </span>Tell us what goes on it</h3><p>Single-sided or double-sided. Send your logo as a PDF, or just the text and we design it.</p><i class="step-arrow" aria-hidden="true"></i></li>
-        <li class="step"><span class="step-n" aria-hidden="true">2</span><h3><span class="visually-hidden">Step 2: </span>Give us a rough size</h3><p>It does not need to be exact. It is only a starting point.</p><i class="step-arrow" aria-hidden="true"></i></li>
-        <li class="step"><span class="step-n" aria-hidden="true">3</span><h3><span class="visually-hidden">Step 3: </span>Send your contact details</h3><p>So we know where to send your proposal.</p><i class="step-arrow" aria-hidden="true"></i></li>
-        <li class="step"><span class="step-n" aria-hidden="true">4</span><h3><span class="visually-hidden">Step 4: </span>Small deposit, then design</h3><p>We work with you until you are 100% happy. Samples if you need them.</p><i class="step-arrow" aria-hidden="true"></i></li>
-        <li class="step"><span class="step-n" aria-hidden="true">5</span><h3><span class="visually-hidden">Step 5: </span>Approve, and we build</h3><p>{{lead_time|cap}} for production and delivery. Optional installation nationwide.</p></li>
+        <li class="step"><span class="step-n" aria-hidden="true">1</span><h3><span class="visually-hidden">Step 1: </span>Tell us what you want on your sign</h3><p>Single- or double-sided, your logo as a PDF, your colors, faux stone or wood, lighting.</p><i class="step-arrow" aria-hidden="true"></i></li>
+        <li class="step"><span class="step-n" aria-hidden="true">2</span><h3><span class="visually-hidden">Step 2: </span>Give us an approximate size</h3><p>Width and height. It does not need to be exact, and it can change while you proof with the designer.</p><i class="step-arrow" aria-hidden="true"></i></li>
+        <li class="step"><span class="step-n" aria-hidden="true">3</span><h3><span class="visually-hidden">Step 3: </span>Share your contact info</h3><p>Fill out our Contact Us form so we can get started on your project.</p><i class="step-arrow" aria-hidden="true"></i></li>
+        <li class="step"><span class="step-n" aria-hidden="true">4</span><h3><span class="visually-hidden">Step 4: </span>Proof for your approval</h3><p>Your designer prepares a proof, and we work with you until you are happy with it.</p><i class="step-arrow" aria-hidden="true"></i></li>
+        <li class="step"><span class="step-n" aria-hidden="true">5</span><h3><span class="visually-hidden">Step 5: </span>Production and delivery</h3><p>{{lead_time|cap}}, depending on your monument. Optional installation nationwide.</p></li>
       </ol>
     </div>
   </section>
+
+  {{> call}}
 
   {{> stone}}
 
@@ -122,10 +107,10 @@
         <a class="text-link" href="/gallery/" data-reveal><span>All {{@photo_count}} photographs</span>{{> icon-arrow}}</a>
       </div>
       <ul class="mosaic" data-reveal="stagger">
-        <li class="m-a"><a href="/gallery/">{{@photo:yorktown-welcome|(min-width: 820px) 48vw, 100vw}}<span>{{@cap:yorktown-welcome}}</span></a></li>
-        <li class="m-b"><a href="/gallery/">{{@photo:fair-hill|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:fair-hill}}</span></a></li>
-        <li><a href="/gallery/">{{@photo:tekserve-dark|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:tekserve-dark}}</span></a></li>
-        <li><a href="/gallery/">{{@photo:hyatt|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:hyatt}}</span></a></li>
+        <li class="m-a"><a href="/gallery/">{{@photo:abtec|(min-width: 820px) 48vw, 100vw}}<span>{{@cap:abtec}}</span></a></li>
+        <li class="m-b"><a href="/gallery/">{{@photo:crestwood-forest|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:crestwood-forest}}</span></a></li>
+        <li><a href="/gallery/">{{@photo:fremont-pizzeria|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:fremont-pizzeria}}</span></a></li>
+        <li><a href="/gallery/">{{@photo:corralitos-creek|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:corralitos-creek}}</span></a></li>
       </ul>
     </div>
   </section>

@@ -54,13 +54,13 @@ const PAGES = [
   { src: 'index.html', out: 'index.html', path: '/', nav: 'home', title: fill('Monument Signs Are All We Do | {{business_name}}'),
     description: fill('Monument signs are all we make. Routed HDU monuments with free design and free revisions, built in {{lead_time}} after proof approval, with optional installation nationwide.') },
   { src: 'about/index.html', out: 'about/index.html', path: '/about/', nav: 'about', title: fill('About Us | {{business_name}}'),
-    description: 'We make monument signs and nothing else. Who we are, why we only do monuments, and how we serve customers nationwide.' },
+    description: fill('We make monument signs and nothing else. Design at no charge, one material known well, {{lead_time}} for production and delivery, and five simple steps from idea to your sign.') },
   { src: 'products/index.html', out: 'products/index.html', path: '/products/', nav: 'products', title: fill('HDU Routed Monument Signs | {{business_name}}'),
     description: 'Routed HDU monument signs, single-sided or double-sided, with faux stone, dimensional letters, illuminated faces and LED message boards as upgrades.' },
   { src: 'design-services/index.html', out: 'design-services/index.html', path: '/design-services/', nav: 'design', title: fill('Design Services: Free Design and Revisions | {{business_name}}'),
     description: 'No charge for design and no charge for revisions. Work with a designer on the size and look of your monument sign until you are 100% happy.' },
   { src: 'process/index.html', out: 'process/index.html', path: '/process/', nav: 'process', title: fill('Our Process, Step by Step | {{business_name}}'),
-    description: fill('Five steps from an idea to a monument sign: what it should say, an approximate size, your contact details, a small deposit and design, then {{lead_time}} for production and delivery.') },
+    description: fill('Five simple steps from an idea to a monument sign: what it should say, an approximate size, your contact info, a proof for your approval, then {{lead_time}} for production and delivery.') },
   { src: 'installation/index.html', out: 'installation/index.html', path: '/installation/', nav: 'installation', title: fill('Monument Sign Installation, Nationwide | {{business_name}}'),
     description: 'Optional installation, available nationwide. Have your monument sign set for you, or have it delivered for your own contractor to install.' },
   { src: 'gallery/index.html', out: 'gallery/index.html', path: '/gallery/', nav: 'gallery', title: fill('Monument Sign Gallery | {{business_name}}'),
@@ -185,6 +185,7 @@ const faqLd = {
 };
 
 const photos = JSON.parse(await readFile(join(SRC, 'static/photos/manifest.json'), 'utf8'));
+const ARROW = (await readFile(join(SRC, 'partials/icon-arrow.html'), 'utf8')).trim();
 const photoFiles = (id) => {
   if (!photos[id]) fail(`unknown photo ${id}`);
   return [...photos[id].files].sort((a, b) => a.w - b.w);
@@ -204,18 +205,39 @@ function frame(arg = '') {
   const shape = shape0 === 'arch' ? 'arch' : 'round';   // photographs sit in an arched frame or a rounded one
   return `<figure class="frame frame-${shape}"${mode ? '' : ' data-reveal="frame"'}><div class="frame-clip">${photo(`${id}|${sizes}|${mode}`)}</div><figcaption>${R.esc(photos[id].cap)}</figcaption></figure>`;
 }
+// {{@deck:sizes|id|id|...}}: a deck of photographs; the top card is the page's largest paint.
+function deck(arg = '') {
+  const [sizes, ...ids] = arg.split('|');
+  const cards = ids.map((id, i) => `<figure class="deck-card" data-pos="${i}" data-cap="${R.esc(photos[id].cap)}">${photo(`${id}|${sizes}|${i === 0 ? 'first' : i < 4 ? 'eager' : ''}`)}</figure>`).join('\n          ');
+  return `<div class="deck-wrap">
+        <div class="deck" data-deck>
+          ${cards}
+        </div>
+        <div class="deck-bar">
+          <p class="deck-plate"><span data-deck-cap>${R.esc(photos[ids[0]].cap)}</span><span class="deck-count" data-deck-count>1 / ${ids.length}</span></p>
+          <div class="deck-nav">
+            <button type="button" class="round-btn is-prev" data-deck-prev aria-label="Previous photograph">${ARROW}</button>
+            <button type="button" class="round-btn" data-deck-next aria-label="Next photograph">${ARROW}</button>
+          </div>
+        </div>
+      </div>`;
+}
 const SHAPES = ['arch', 'round', 'round'];
 function marquee(arg = '') {
   const [dir, ...ids] = arg.split('|');
   const item = (id, i, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}><figure class="mq-item frame-${SHAPES[i % SHAPES.length]}"><div class="frame-clip">${photo(`${id}|320px|${hidden ? 'deco' : ''}`)}</div><figcaption>${R.esc(photos[id].cap)}</figcaption></figure></li>`;
   return `<div class="marquee marquee-${dir}" data-marquee><ul class="marquee-track">${ids.map((id, i) => item(id, i, false)).join('')}${ids.map((id, i) => item(id, i, true)).join('')}</ul></div>`;
 }
-const GALLERY_ORDER = ['indian-head-park', 'yorktown-welcome', 'burhani-park', 'high-prairie', 'willow-hill', 'palos-hills', 'saint-edmund', 'templeton-reserve',
-  'tekserve-dark', 'yorktown-apartments', 'hyatt', 'fair-hill', 'tekserve-cream', 'baycrest', 'high-prairie-night', 'elm-creek', 'saint-edmund-side', 'smucker',
-  'yorktown-letters', 'police-department', 'ophelia-inlet', 'address-monument', 'fabricated-letters', 'st-john', 'vulcan', 'tekserve-dark-side', 'shop-arch-pillars',
-  'shop-boulder', 'high-prairie-detail', 'shop-stacked-stone'];
-for (const id of Object.keys(photos)) if (!GALLERY_ORDER.includes(id)) fail(`photo ${id} is not in the gallery order`);
-const GROUPS = [['hdu', 'HDU routed'], ['stone', 'Faux stone'], ['letters', 'Dimensional letters'], ['lit', 'Lit signs'], ['shop', 'In the shop']];
+// The owner's gallery photographs (2026-12-01). The owner's top picks lead, then the rest in the
+// order they were sent. Palos Hills is the one lit photograph; it pictures the illuminated-face
+// upgrade only and stays out of the gallery.
+const TOP_PICKS = ['townes-mount-hermon', 'hoffman-dimuzio', 'american-refining', 'gallatin-center', 'ryland-law', 'cvach-financial', 'chelten',
+  'breezy-hill', 'pioneer-creek', 'the-palms', 'north-george-street', 'david-goldie-diamond', 'silon', 'spring-meadow'];
+const NOT_IN_GALLERY = ['palos-hills'];
+const GALLERY_ORDER = [...TOP_PICKS, ...Object.keys(photos).filter((id) => !TOP_PICKS.includes(id) && !NOT_IN_GALLERY.includes(id))];
+for (const id of [...TOP_PICKS, ...NOT_IN_GALLERY]) if (!photos[id]) fail(`unknown photo ${id}`);
+const GROUPS = [['stone', 'Faux stone'], ['brick', 'Brick look'], ['pillars', 'Pillars'], ['letters', 'Raised letters'], ['shop', 'In the shop']]
+  .filter(([tag]) => GALLERY_ORDER.some((id) => photos[id].tags.split(' ').includes(tag)));
 // Photographs the owner adds to config.gallery come first.
 const ownPhotos = (config.gallery || []).map((p) => `<li data-tags="${R.esc(p.tags || '')}"><button type="button" class="gallery-item" data-full="${R.esc(p.src)}" aria-label="Open ${R.esc(p.place)}">` +
   `<img src="${R.esc(p.src)}" width="${Number(p.width)}" height="${Number(p.height)}" alt="${R.esc(p.alt || '')}" loading="lazy" decoding="async">` +
@@ -284,6 +306,7 @@ const SLOTS = {
   photo: (page, arg) => photo(arg),
   frame: (page, arg) => frame(arg),
   marquee: (page, arg) => marquee(arg),
+  deck: (page, arg) => deck(arg),
   prints: (page, arg) => `<div class="prints" aria-hidden="true">${arg.split('|').map((id) => photo(`${id}|280px|eager deco`)).join('')}</div>`,
   preload: (page, arg) => `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(arg.split('|')[0])}" imagesizes="${R.esc(arg.split('|')[1] || '100vw')}" fetchpriority="high">`,
   cap: (page, arg) => R.esc(photos[arg].cap),

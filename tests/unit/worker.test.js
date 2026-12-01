@@ -1,6 +1,6 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { route } from '../../worker/index.js';
@@ -11,7 +11,9 @@ import { defaults } from '../../src/js/builder/state.js';
 import { quote } from '../../src/js/builder/pricing.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const schema = await readFile(root + 'worker/migrations/0001_init.sql', 'utf8');
+// every migration, in order, as production applies them
+const migrationFiles = (await readdir(root + 'worker/migrations')).filter((f) => f.endsWith('.sql')).sort();
+const schema = (await Promise.all(migrationFiles.map((f) => readFile(root + 'worker/migrations/' + f, 'utf8')))).join('\n');
 
 // ---------- fakes: D1 on node:sqlite, R2 in memory, fetch stubbed per test ----------
 function fakeD1() {
@@ -141,6 +143,25 @@ test('requests: a valid quote is saved first, then both emails go out', async ()
   assert.equal(sent[0].subject, `New quote request: Pat Lee, ${r.data.reference}`);
   assert.equal(sent[1].subject, 'We have your quote request');
   assert.match(sent[1].text, /^Thank you, Pat\. We have your request and will reply within one business day\./);
+});
+
+test('requests: a call-back request needs only a name and a phone number, and emails the business alone', async () => {
+  const cb = (o = {}) => ({ type: 'callback', name: 'Pat Lee', phone: '(555) 010-0123', time: 'Weekday mornings', turnstile: 'good-token', ...o });
+  assert.deepEqual(validateRequest(cb()).errors, []);
+  for (const phone of ['', '12345', 'call me', '1'.repeat(16)]) assert.ok(validateRequest(cb({ phone })).errors.includes('phone'), phone);
+  assert.ok(validateRequest(cb({ name: '' })).errors.includes('name'));
+  const env = fullEnv();
+  const r = await call(env, 'POST', '/api/requests', cb());
+  assert.equal(r.status, 200);
+  const row = env.DB._db.prepare('SELECT * FROM requests').get();
+  assert.equal(row.type, 'callback');
+  assert.equal(row.phone, '(555) 010-0123');
+  assert.equal(row.email, '');
+  assert.equal(JSON.parse(row.fields).time, 'Weekday mornings');
+  assert.equal(sent.length, 1, 'no confirmation email: there is no address to send it to');
+  assert.equal(sent[0].subject, `New call-back request: Pat Lee, ${r.data.reference}`);
+  assert.match(sent[0].text, /Phone: \(555\) 010-0123\nBest time to call: Weekday mornings/);
+  assert.equal(sent[0].replyTo, undefined);
 });
 
 test('requests: with email not configured the request still succeeds, because it is saved', async () => {

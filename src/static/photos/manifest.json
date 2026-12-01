@@ -1,409 +1,1141 @@
 {
- "indian-head-park": {
-  "cap": "Village of Indian Head Park",
-  "alt": "Arched monument sign between two stone-look pillars, reading The Village of Indian Head Park welcomes you, in a bed of hydrangeas",
-  "tags": "hdu stone",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/08/Indian-head-park-foam-monument-sign.png",
-  "files": [
-   {
-    "file": "indian-head-park-560.avif",
-    "w": 560,
-    "h": 421
-   },
-   {
-    "file": "indian-head-park-1024.avif",
-    "w": 1024,
-    "h": 769
-   },
-   {
-    "file": "indian-head-park-1600.avif",
-    "w": 1600,
-    "h": 1202
-   }
-  ]
- },
- "yorktown-welcome": {
-  "cap": "Yorktown Apartments Welcome Center",
-  "alt": "Monument sign with stone-look pillars reading Yorktown Apartments Welcome Center, behind a bed of pink flowers",
-  "tags": "hdu stone",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/exterior-foam-monument-sign-with.jpg",
-  "files": [
-   {
-    "file": "yorktown-welcome-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "yorktown-welcome-1024.avif",
-    "w": 1024,
-    "h": 768
-   }
-  ]
- },
- "yorktown-apartments": {
-  "cap": "Yorktown Apartments",
-  "alt": "Monument sign with stone-look pillars reading Yorktown Apartments with a phone number, at a street corner",
-  "tags": "hdu stone",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/exterior-foam-monument-sign-with-1.jpg",
-  "files": [
-   {
-    "file": "yorktown-apartments-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "yorktown-apartments-1024.avif",
-    "w": 1024,
-    "h": 768
-   }
-  ]
- },
- "yorktown-letters": {
-  "cap": "Yorktown Apartments, lettering close up",
-  "alt": "Close view of raised bronze-colored letters on a monument sign face",
-  "tags": "letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/nes-yorktown-dimensional-letters.jpg",
-  "files": [
-   {
-    "file": "yorktown-letters-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "yorktown-letters-1024.avif",
-    "w": 1024,
-    "h": 768
-   }
-  ]
- },
- "burhani-park": {
-  "cap": "Burhani Park",
-  "alt": "White monument sign with a scrolled top and two posts with ball caps, reading Burhani Park",
-  "tags": "hdu",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/foam-monument-pillar-sign-with.jpg",
-  "files": [
-   {
-    "file": "burhani-park-560.avif",
-    "w": 560,
-    "h": 418
-   },
-   {
-    "file": "burhani-park-1024.avif",
-    "w": 1024,
-    "h": 765
-   }
-  ]
- },
- "willow-hill": {
-  "cap": "Willow Hill Apartment Homes",
-  "alt": "Monument sign with a scrolled top and a blue face reading Willow Hill Apartment Homes, between two pillars with ball caps",
-  "tags": "hdu",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/willow2woodmonumentsign.jpg",
-  "files": [
-   {
-    "file": "willow-hill-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "willow-hill-1024.avif",
-    "w": 1024,
-    "h": 768
-   }
-  ]
- },
- "saint-edmund": {
-  "cap": "Saint Edmund Catholic Parish",
-  "alt": "Cream monument sign with green raised letters reading Saint Edmund, Oak Park’s oldest Catholic parish",
-  "tags": "hdu letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/custom-shape-foam-monument-with.jpg",
-  "files": [
-   {
-    "file": "saint-edmund-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "saint-edmund-1024.avif",
-    "w": 1024,
-    "h": 768
-   }
-  ]
- },
- "saint-edmund-side": {
-  "cap": "Saint Edmund Catholic Parish, from the side",
-  "alt": "The Saint Edmund monument sign seen from an angle, with red flowers at its base",
-  "tags": "hdu letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/foam-monument-sign-with-st.jpg",
-  "files": [
-   {
-    "file": "saint-edmund-side-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "saint-edmund-side-1024.avif",
-    "w": 1024,
-    "h": 768
-   }
-  ]
- },
- "tekserve-cream": {
-  "cap": "Tekserve POS",
-  "alt": "Cream monument sign with a block-pattern face, a blue and green logo and an address",
-  "tags": "hdu",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/tekserv-foam-monument-sign-with.jpg",
-  "files": [
-   {
-    "file": "tekserve-cream-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "tekserve-cream-1024.avif",
-    "w": 1024,
-    "h": 768
-   }
-  ]
- },
- "tekserve-dark": {
-  "cap": "TekservePOS",
-  "alt": "Charcoal monument sign with a silver metal logo reading tekservePOS and the number 2495",
-  "tags": "hdu letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/business-signage-ideas-5.jpg",
-  "files": [
-   {
-    "file": "tekserve-dark-560.avif",
-    "w": 560,
-    "h": 317
-   },
-   {
-    "file": "tekserve-dark-1024.avif",
-    "w": 1024,
-    "h": 579
-   }
-  ]
- },
- "tekserve-dark-side": {
-  "cap": "TekservePOS, metal logo close up",
-  "alt": "Close view of a brushed metal logo standing off a charcoal monument sign face",
-  "tags": "letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/tekserv-foam-monument-sign-with-1.jpg",
-  "files": [
-   {
-    "file": "tekserve-dark-side-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "tekserve-dark-side-1024.avif",
-    "w": 1024,
-    "h": 768
-   }
-  ]
- },
- "templeton-reserve": {
-  "cap": "Templeton Reserve",
-  "alt": "Curved stone-look monument wall between two pillars with raised letters reading Templeton Reserve",
+ "townes-mount-hermon": {
+  "cap": "The Townes at Mount Hermon",
+  "alt": "Dark monument panel with a green tree logo, reading The Townes at Mount Hermon, set on a fieldstone-look base and pillar under a blue sky",
   "tags": "stone letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/faux-stone-monument-with-raised.jpg",
+  "source": "gallery/Screenshot 2026-11-26 at 6.06.40 PM.png",
   "files": [
    {
-    "file": "templeton-reserve-560.avif",
+    "file": "townes-mount-hermon-560.avif",
     "w": 560,
-    "h": 374
-   },
-   {
-    "file": "templeton-reserve-1024.avif",
-    "w": 1024,
-    "h": 683
+    "h": 480
    }
   ]
  },
- "high-prairie": {
-  "cap": "High Prairie Farms",
-  "alt": "Wide stone-look monument with three pillars and dark panels with gold letters reading High Prairie Farms",
+ "north-george-street": {
+  "cap": "3955 North George Street Extd.",
+  "alt": "Address monument with large raised numbers 3955 on a dark diamond panel, set on a stacked stone-look base",
   "tags": "stone letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/nes-high-prairie-farms.jpg",
+  "source": "gallery/Screenshot 2026-11-26 at 6.23.50 PM.png",
   "files": [
    {
-    "file": "high-prairie-560.avif",
+    "file": "north-george-street-560.avif",
     "w": 560,
-    "h": 420
+    "h": 492
    },
    {
-    "file": "high-prairie-1024.avif",
-    "w": 1024,
-    "h": 768
-   }
-  ]
- },
- "high-prairie-night": {
-  "cap": "High Prairie Farms, lit at dusk",
-  "alt": "The High Prairie Farms monument lit by warm lights at dusk",
-  "tags": "lit stone",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/monument-backlit-sign.jpeg",
-  "files": [
-   {
-    "file": "high-prairie-night-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "high-prairie-night-800.avif",
-    "w": 800,
-    "h": 600
-   }
-  ]
- },
- "high-prairie-detail": {
-  "cap": "High Prairie Farms, panel in the shop",
-  "alt": "Close view of gold letters on a black sign panel in the workshop",
-  "tags": "letters shop",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/05/detail-monument-installation-steps_52749028512_o.jpg",
-  "files": [
-   {
-    "file": "high-prairie-detail-560.avif",
-    "w": 560,
-    "h": 373
-   },
-   {
-    "file": "high-prairie-detail-1024.avif",
-    "w": 1024,
-    "h": 682
-   }
-  ]
- },
- "fair-hill": {
-  "cap": "The Reserve at Fair Hill",
-  "alt": "Stone-look pillar sign reading The Reserve at Fair Hill in a planted bed beside a road",
-  "tags": "stone",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/monument-sign.jpeg-resized.jpg",
-  "files": [
-   {
-    "file": "fair-hill-560.avif",
-    "w": 560,
-    "h": 402
-   },
-   {
-    "file": "fair-hill-1023.avif",
-    "w": 1023,
-    "h": 735
-   }
-  ]
- },
- "address-monument": {
-  "cap": "Address monument",
-  "alt": "Cream block monument with black address numbers, planted with grasses",
-  "tags": "letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/black-anodized-aluminum-letters-for.jpg",
-  "files": [
-   {
-    "file": "address-monument-560.avif",
-    "w": 560,
-    "h": 372
-   },
-   {
-    "file": "address-monument-1024.avif",
-    "w": 1024,
+    "file": "north-george-street-773.avif",
+    "w": 773,
     "h": 680
    }
   ]
  },
- "st-john": {
-  "cap": "St. John of the Cross",
-  "alt": "Timber monument sign on two posts with dark metal letters reading St. John of the Cross",
-  "tags": "letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/custom-wooden-monument-sign-with.jpg",
+ "tenant-sign-6360": {
+  "cap": "6360 tenant sign",
+  "alt": "Tall two-legged sign topped with the number 6360, with eight numbered tenant panels, beside a parking lot",
+  "tags": "pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.24.17 PM.png",
   "files": [
    {
-    "file": "st-john-560.avif",
-    "w": 560,
-    "h": 305
-   },
-   {
-    "file": "st-john-1024.avif",
-    "w": 1024,
-    "h": 557
+    "file": "tenant-sign-6360-441.avif",
+    "w": 441,
+    "h": 676
    }
   ]
  },
- "baycrest": {
-  "cap": "Baycrest",
-  "alt": "Stacked-stone monument wall with dark bronze letters reading Baycrest",
+ "abtec": {
+  "cap": "Abtec Construction",
+  "alt": "Grey monument with a shaped center panel carrying the Abtec Construction logo, between stacked stone-look pillars",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.24.33 PM.png",
+  "files": [
+   {
+    "file": "abtec-560.avif",
+    "w": 560,
+    "h": 396
+   },
+   {
+    "file": "abtec-896.avif",
+    "w": 896,
+    "h": 632
+   }
+  ]
+ },
+ "almondwood": {
+  "cap": "Almondwood Apartments",
+  "alt": "White monument sign reading Almondwood Apartments, 801 Dutton St., between two block-pattern pillars with caps",
+  "tags": "pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.25.29 PM.png",
+  "files": [
+   {
+    "file": "almondwood-560.avif",
+    "w": 560,
+    "h": 374
+   },
+   {
+    "file": "almondwood-1013.avif",
+    "w": 1013,
+    "h": 678
+   }
+  ]
+ },
+ "american-refining": {
+  "cap": "American Refining Group",
+  "alt": "Arched monument sign with a dark cap and red trim reading American Refining Group, Inc., on a fieldstone-look base",
+  "tags": "stone",
+  "source": "gallery/Screenshot 2026-11-26 at 6.25.47 PM.png",
+  "files": [
+   {
+    "file": "american-refining-560.avif",
+    "w": 560,
+    "h": 420
+   },
+   {
+    "file": "american-refining-907.avif",
+    "w": 907,
+    "h": 680
+   }
+  ]
+ },
+ "angola-beach": {
+  "cap": "Angola Beach and Estates",
+  "alt": "Monument sign reading Angola Beach and Estates between two lighthouse-shaped pillars, on a stone-look base",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.26.19 PM.png",
+  "files": [
+   {
+    "file": "angola-beach-560.avif",
+    "w": 560,
+    "h": 400
+   },
+   {
+    "file": "angola-beach-804.avif",
+    "w": 804,
+    "h": 576
+   }
+  ]
+ },
+ "annapolis-enclave": {
+  "cap": "Annapolis Enclave",
+  "alt": "Wave-shaped blue monument sign reading Annapolis Enclave with a yellow anchor, beside a stone-look lighthouse pillar",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.26.43 PM.png",
+  "files": [
+   {
+    "file": "annapolis-enclave-560.avif",
+    "w": 560,
+    "h": 364
+   },
+   {
+    "file": "annapolis-enclave-1007.avif",
+    "w": 1007,
+    "h": 656
+   }
+  ]
+ },
+ "welcome-to-ball": {
+  "cap": "Welcome to Ball",
+  "alt": "Town welcome sign reading Welcome to Ball under a round seal, between two round posts on brick-look bases",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.27.32 PM.png",
+  "files": [
+   {
+    "file": "welcome-to-ball-560.avif",
+    "w": 560,
+    "h": 412
+   },
+   {
+    "file": "welcome-to-ball-918.avif",
+    "w": 918,
+    "h": 676
+   }
+  ]
+ },
+ "belmont-college": {
+  "cap": "Belmont College",
+  "alt": "Arched navy monument sign with a white logo and raised white letters reading Belmont College",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.27.49 PM.png",
+  "files": [
+   {
+    "file": "belmont-college-560.avif",
+    "w": 560,
+    "h": 420
+   },
+   {
+    "file": "belmont-college-910.avif",
+    "w": 910,
+    "h": 680
+   }
+  ]
+ },
+ "big-brothers-big-sisters": {
+  "cap": "Big Brothers Big Sisters of Central California",
+  "alt": "Shaped white monument sign numbered 4047, reading Big Brothers Big Sisters of Central California, among boulders",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.28.17 PM.png",
+  "files": [
+   {
+    "file": "big-brothers-big-sisters-560.avif",
+    "w": 560,
+    "h": 428
+   },
+   {
+    "file": "big-brothers-big-sisters-908.avif",
+    "w": 908,
+    "h": 696
+   }
+  ]
+ },
+ "bluefield-manor": {
+  "cap": "Bluefield Manor",
+  "alt": "Peaked grey monument framing a blue panel reading 516 Bluefield Manor with a phone number, on a brick-look base",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.28.43 PM.png",
+  "files": [
+   {
+    "file": "bluefield-manor-560.avif",
+    "w": 560,
+    "h": 486
+   },
+   {
+    "file": "bluefield-manor-804.avif",
+    "w": 804,
+    "h": 696
+   }
+  ]
+ },
+ "branch-funeral-home": {
+  "cap": "The Branch Funeral Home",
+  "alt": "Green panel with gold letters reading The Branch Funeral Home, Funerals and Cremations, between white fluted columns",
+  "tags": "pillars letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.29.00 PM.png",
+  "files": [
+   {
+    "file": "branch-funeral-home-560.avif",
+    "w": 560,
+    "h": 408
+   },
+   {
+    "file": "branch-funeral-home-942.avif",
+    "w": 942,
+    "h": 686
+   }
+  ]
+ },
+ "breezy-hill": {
+  "cap": "Breezy Hill Baptist Church",
+  "alt": "Blue and white monument sign numbered 612 reading Breezy Hill Baptist Church, on a brick base in front of the church",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.29.13 PM.png",
+  "files": [
+   {
+    "file": "breezy-hill-560.avif",
+    "w": 560,
+    "h": 422
+   },
+   {
+    "file": "breezy-hill-878.avif",
+    "w": 878,
+    "h": 662
+   }
+  ]
+ },
+ "bridgewater": {
+  "cap": "Bridgewater Condominium",
+  "alt": "Arched monument sign reading Bridgewater Condominium between two brick-look pillars with caps",
+  "tags": "brick pillars letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.29.27 PM.png",
+  "files": [
+   {
+    "file": "bridgewater-560.avif",
+    "w": 560,
+    "h": 394
+   },
+   {
+    "file": "bridgewater-914.avif",
+    "w": 914,
+    "h": 644
+   }
+  ]
+ },
+ "brookwood": {
+  "cap": "Brookwood Condominiums",
+  "alt": "Wood-look panel reading Brookwood Condominiums 18930 between stacked stone-look pillars",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.29.38 PM.png",
+  "files": [
+   {
+    "file": "brookwood-560.avif",
+    "w": 560,
+    "h": 446
+   },
+   {
+    "file": "brookwood-870.avif",
+    "w": 870,
+    "h": 692
+   }
+  ]
+ },
+ "burke-dentistry": {
+  "cap": "Burke Dentistry",
+  "alt": "Boulder-shaped sign with a rust finish and white letters reading Burke Dentistry",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.29.58 PM.png",
+  "files": [
+   {
+    "file": "burke-dentistry-560.avif",
+    "w": 560,
+    "h": 424
+   },
+   {
+    "file": "burke-dentistry-911.avif",
+    "w": 911,
+    "h": 690
+   }
+  ]
+ },
+ "cat-adoption-team": {
+  "cap": "Cat Adoption Team",
+  "alt": "Brown monument with an arched top reading Cat Adoption Team, on a stacked stone-look base",
+  "tags": "stone",
+  "source": "gallery/Screenshot 2026-11-26 at 6.30.38 PM.png",
+  "files": [
+   {
+    "file": "cat-adoption-team-560.avif",
+    "w": 560,
+    "h": 448
+   },
+   {
+    "file": "cat-adoption-team-871.avif",
+    "w": 871,
+    "h": 696
+   }
+  ]
+ },
+ "chase": {
+  "cap": "Chase",
+  "alt": "Monument sign with raised letters reading Chase and a blue logo, on a sandstone-block base under autumn leaves",
   "tags": "stone letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/baycrest-cast-bronze-dark-oxidized.jpg",
+  "source": "gallery/Screenshot 2026-11-26 at 6.31.17 PM.png",
   "files": [
    {
-    "file": "baycrest-560.avif",
+    "file": "chase-560.avif",
     "w": 560,
-    "h": 420
+    "h": 424
    },
    {
-    "file": "baycrest-800.avif",
-    "w": 800,
-    "h": 600
+    "file": "chase-912.avif",
+    "w": 912,
+    "h": 692
    }
   ]
  },
- "police-department": {
-  "cap": "Police department",
-  "alt": "White block monument wall with dark metal letters reading Police Department",
-  "tags": "letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/police-department-cut-aluminum-letters.jpg",
+ "chelten": {
+  "cap": "Chelten, a church of hope",
+  "alt": "Cream monument sign reading Chelten, a church of hope, with a stacked stone-look pillar and base",
+  "tags": "stone letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.31.53 PM.png",
   "files": [
    {
-    "file": "police-department-560.avif",
+    "file": "chelten-560.avif",
     "w": 560,
-    "h": 420
+    "h": 312
    },
    {
-    "file": "police-department-1024.avif",
+    "file": "chelten-1024.avif",
     "w": 1024,
-    "h": 768
+    "h": 570
    }
   ]
  },
- "fabricated-letters": {
-  "cap": "Polished letters on a monument wall",
-  "alt": "Tall polished metal letters standing off a light monument wall under trees",
-  "tags": "letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/polished-3-deep-fabricated-letters.jpg",
+ "collage-day-school": {
+  "cap": "Collage Day School",
+  "alt": "House-shaped monument sign reading Collage Day School with a colorful logo, on a stacked stone-look base",
+  "tags": "stone",
+  "source": "gallery/Screenshot 2026-11-26 at 6.33.05 PM.png",
   "files": [
    {
-    "file": "fabricated-letters-560.avif",
+    "file": "collage-day-school-517.avif",
+    "w": 517,
+    "h": 694
+   }
+  ]
+ },
+ "colonial-williamsburg": {
+  "cap": "Colonial Williamsburg Visitor Center",
+  "alt": "Navy panel with gold script reading Colonial Williamsburg Visitor Center, set into a long brick wall",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.33.24 PM.png",
+  "files": [
+   {
+    "file": "colonial-williamsburg-560.avif",
+    "w": 560,
+    "h": 348
+   },
+   {
+    "file": "colonial-williamsburg-943.avif",
+    "w": 943,
+    "h": 588
+   }
+  ]
+ },
+ "corralitos-creek": {
+  "cap": "Corralitos Creek Townhomes",
+  "alt": "Cream monument sign reading Corralitos Creek Townhomes, 145-224 Pajaro Circle, between two capped pillars",
+  "tags": "pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.33.40 PM.png",
+  "files": [
+   {
+    "file": "corralitos-creek-560.avif",
+    "w": 560,
+    "h": 384
+   },
+   {
+    "file": "corralitos-creek-905.avif",
+    "w": 905,
+    "h": 620
+   }
+  ]
+ },
+ "crestwood-forest": {
+  "cap": "Crestwood Forest Apartments",
+  "alt": "Tan panel with a tree reading Crestwood Forest Apartments, beside a grey fieldstone-look pillar and base",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.34.03 PM.png",
+  "files": [
+   {
+    "file": "crestwood-forest-560.avif",
+    "w": 560,
+    "h": 430
+   },
+   {
+    "file": "crestwood-forest-887.avif",
+    "w": 887,
+    "h": 680
+   }
+  ]
+ },
+ "cvach-financial": {
+  "cap": "Cvach Financial Services",
+  "alt": "Tall monument sign reading Cvach Financial Services with a curved stacked stone-look side",
+  "tags": "stone letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.34.19 PM.png",
+  "files": [
+   {
+    "file": "cvach-financial-560.avif",
+    "w": 560,
+    "h": 680
+   }
+  ]
+ },
+ "david-goldie-diamond": {
+  "cap": "David and Goldie Diamond Bais Medrash",
+  "alt": "Curved cream monument wall with raised letters reading David and Goldie Diamond Bais Medrash, with flowers at its base",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.34.35 PM.png",
+  "files": [
+   {
+    "file": "david-goldie-diamond-560.avif",
+    "w": 560,
+    "h": 406
+   },
+   {
+    "file": "david-goldie-diamond-945.avif",
+    "w": 945,
+    "h": 686
+   }
+  ]
+ },
+ "executive-park-west": {
+  "cap": "Executive Park West",
+  "alt": "Red monument sign with a cream arched cap reading 3-5 Hillcrest Drive, Executive Park West",
+  "tags": "",
+  "source": "gallery/Screenshot 2026-11-26 at 6.35.15 PM.png",
+  "files": [
+   {
+    "file": "executive-park-west-560.avif",
+    "w": 560,
+    "h": 538
+   }
+  ]
+ },
+ "university-of-farmers": {
+  "cap": "University of Farmers",
+  "alt": "Brick-look monument with a white arched cap and base reading University of Farmers, Est. MMVI",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.35.38 PM.png",
+  "files": [
+   {
+    "file": "university-of-farmers-560.avif",
+    "w": 560,
+    "h": 332
+   },
+   {
+    "file": "university-of-farmers-1024.avif",
+    "w": 1024,
+    "h": 606
+   }
+  ]
+ },
+ "first-presbyterian": {
+  "cap": "First Presbyterian Church",
+  "alt": "White monument sign reading First Presbyterian Church on a dark base, in front of the church",
+  "tags": "",
+  "source": "gallery/Screenshot 2026-11-26 at 6.36.22 PM.png",
+  "files": [
+   {
+    "file": "first-presbyterian-560.avif",
+    "w": 560,
+    "h": 410
+   },
+   {
+    "file": "first-presbyterian-898.avif",
+    "w": 898,
+    "h": 660
+   }
+  ]
+ },
+ "fox-chase": {
+  "cap": "Fox Chase",
+  "alt": "Shaped tan panel with a running fox reading Fox Chase, between fieldstone-look pillars on a fieldstone-look base",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.37.14 PM.png",
+  "files": [
+   {
+    "file": "fox-chase-560.avif",
+    "w": 560,
+    "h": 342
+   },
+   {
+    "file": "fox-chase-1024.avif",
+    "w": 1024,
+    "h": 624
+   }
+  ]
+ },
+ "fremont-pizzeria": {
+  "cap": "Fremont Pizzeria Restaurant",
+  "alt": "Monument sign reading Fremont Pizzeria Restaurant between two fieldstone-look pillars",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.37.44 PM.png",
+  "files": [
+   {
+    "file": "fremont-pizzeria-560.avif",
+    "w": 560,
+    "h": 430
+   },
+   {
+    "file": "fremont-pizzeria-894.avif",
+    "w": 894,
+    "h": 688
+   }
+  ]
+ },
+ "gallatin-center": {
+  "cap": "Gallatin Center",
+  "alt": "Wood-look panel reading Gallatin Center for Rehabilitation and Healing, numbered 438, with a stone pillar on a stone base",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.38.14 PM.png",
+  "files": [
+   {
+    "file": "gallatin-center-560.avif",
+    "w": 560,
+    "h": 424
+   },
+   {
+    "file": "gallatin-center-905.avif",
+    "w": 905,
+    "h": 684
+   }
+  ]
+ },
+ "gateway": {
+  "cap": "Gateway Behavioral Health Services",
+  "alt": "Monument sign reading Gateway Behavioral Health Services with a lighthouse pillar, in a planted bed",
+  "tags": "pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.38.36 PM.png",
+  "files": [
+   {
+    "file": "gateway-560.avif",
+    "w": 560,
+    "h": 372
+   },
+   {
+    "file": "gateway-900.avif",
+    "w": 900,
+    "h": 596
+   }
+  ]
+ },
+ "geneva-park": {
+  "cap": "Geneva Park Apartments",
+  "alt": "Black panel with gold letters reading Geneva Park Apartments under an arched cap, on a brick base",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.39.14 PM.png",
+  "files": [
+   {
+    "file": "geneva-park-560.avif",
+    "w": 560,
+    "h": 358
+   },
+   {
+    "file": "geneva-park-1024.avif",
+    "w": 1024,
+    "h": 654
+   }
+  ]
+ },
+ "gh-testing": {
+  "cap": "gh Package and Product Testing",
+  "alt": "Green grid-pattern monument sign with the gh logo, reading gh Package and Product Testing and Consulting, numbered 4090",
+  "tags": "",
+  "source": "gallery/Screenshot 2026-11-26 at 6.39.40 PM.png",
+  "files": [
+   {
+    "file": "gh-testing-560.avif",
+    "w": 560,
+    "h": 494
+   },
+   {
+    "file": "gh-testing-774.avif",
+    "w": 774,
+    "h": 684
+   }
+  ]
+ },
+ "gloria-dei": {
+  "cap": "Gloria Dei Lutheran Church",
+  "alt": "Tall monument sign with a curved blue top and a cross, reading Gloria Dei Lutheran Church",
+  "tags": "",
+  "source": "gallery/Screenshot 2026-11-26 at 6.40.06 PM.png",
+  "files": [
+   {
+    "file": "gloria-dei-506.avif",
+    "w": 506,
+    "h": 684
+   }
+  ]
+ },
+ "grace-community-church": {
+  "cap": "Grace Community Church",
+  "alt": "Arched cream monument sign reading Grace Community Church between brick-look pillars, on a black base",
+  "tags": "brick pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.40.32 PM.png",
+  "files": [
+   {
+    "file": "grace-community-church-560.avif",
+    "w": 560,
+    "h": 372
+   },
+   {
+    "file": "grace-community-church-832.avif",
+    "w": 832,
+    "h": 552
+   }
+  ]
+ },
+ "grove-park": {
+  "cap": "Grove Park",
+  "alt": "Navy monument sign with gold letters and a round crest reading Grove Park, Welcome to the Neighborhood, between white pilasters",
+  "tags": "pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.40.53 PM.png",
+  "files": [
+   {
+    "file": "grove-park-560.avif",
+    "w": 560,
+    "h": 384
+   },
+   {
+    "file": "grove-park-978.avif",
+    "w": 978,
+    "h": 672
+   }
+  ]
+ },
+ "village-of-hampshire": {
+  "cap": "Village of Hampshire",
+  "alt": "Burgundy panel with gold letters reading Village of Hampshire, Est. 1876, between stacked stone-look pillars",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.41.10 PM.png",
+  "files": [
+   {
+    "file": "village-of-hampshire-560.avif",
+    "w": 560,
+    "h": 408
+   },
+   {
+    "file": "village-of-hampshire-952.avif",
+    "w": 952,
+    "h": 692
+   }
+  ]
+ },
+ "hawks-nest": {
+  "cap": "Hawk’s Nest",
+  "alt": "Wood-grain arched sign with a gold hawk and raised letters reading Hawk’s Nest, on a stacked stone-look base",
+  "tags": "stone letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.41.29 PM.png",
+  "files": [
+   {
+    "file": "hawks-nest-560.avif",
+    "w": 560,
+    "h": 320
+   },
+   {
+    "file": "hawks-nest-1024.avif",
+    "w": 1024,
+    "h": 586
+   }
+  ]
+ },
+ "hickory-lake": {
+  "cap": "Hickory Lake",
+  "alt": "Black panel with gold letters reading Hickory Lake between two tall grey pillars",
+  "tags": "pillars letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.41.52 PM.png",
+  "files": [
+   {
+    "file": "hickory-lake-560.avif",
+    "w": 560,
+    "h": 414
+   },
+   {
+    "file": "hickory-lake-919.avif",
+    "w": 919,
+    "h": 680
+   }
+  ]
+ },
+ "hoffman-dimuzio": {
+  "cap": "Hoffman DiMuzio Law Offices",
+  "alt": "White monument with stone-look pillars and a navy panel reading Law Offices Hoffman DiMuzio, behind red and white flowers",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.42.09 PM.png",
+  "files": [
+   {
+    "file": "hoffman-dimuzio-560.avif",
     "w": 560,
     "h": 420
    },
    {
-    "file": "fabricated-letters-1024.avif",
-    "w": 1024,
-    "h": 768
+    "file": "hoffman-dimuzio-893.avif",
+    "w": 893,
+    "h": 668
    }
   ]
  },
- "vulcan": {
-  "cap": "Vulcan Materials Company",
-  "alt": "Dark dimensional letters reading Vulcan Materials Company on a stone wall",
-  "tags": "letters stone",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/05/monument-fabricated-lettering.png",
+ "hyperion": {
+  "cap": "Hyperion Tree Service",
+  "alt": "Orange monument sign with an evergreen tree rising from the top, reading Hyperion Tree Service, behind orange flowers",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.42.39 PM.png",
   "files": [
    {
-    "file": "vulcan-560.avif",
+    "file": "hyperion-560.avif",
     "w": 560,
-    "h": 357
+    "h": 388
    },
    {
-    "file": "vulcan-862.avif",
-    "w": 862,
-    "h": 549
+    "file": "hyperion-995.avif",
+    "w": 995,
+    "h": 688
+   }
+  ]
+ },
+ "john-will-stacy": {
+  "cap": "John Will Stacy Regional Business Park, in the shop",
+  "alt": "Monument sign reading John Will Stacy Regional Business Park with stone-look pillars, finished in the workshop",
+  "tags": "stone pillars shop",
+  "source": "gallery/Screenshot 2026-11-26 at 6.43.13 PM.png",
+  "files": [
+   {
+    "file": "john-will-stacy-560.avif",
+    "w": 560,
+    "h": 358
+   },
+   {
+    "file": "john-will-stacy-1024.avif",
+    "w": 1024,
+    "h": 652
+   }
+  ]
+ },
+ "lakeside-medical": {
+  "cap": "Lakeside Medical Center",
+  "alt": "Black monument panel with gold letters reading Lakeside Medical Center, on a brick base",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.43.46 PM.png",
+  "files": [
+   {
+    "file": "lakeside-medical-560.avif",
+    "w": 560,
+    "h": 670
+   }
+  ]
+ },
+ "landmark-bank": {
+  "cap": "Landmark Community Bank",
+  "alt": "Brick monument wall reading Landmark Community Bank, beside a street clock",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.44.01 PM.png",
+  "files": [
+   {
+    "file": "landmark-bank-560.avif",
+    "w": 560,
+    "h": 408
+   },
+   {
+    "file": "landmark-bank-889.avif",
+    "w": 889,
+    "h": 648
+   }
+  ]
+ },
+ "la-roche-college": {
+  "cap": "La Roche College",
+  "alt": "Peaked red and black monument sign with a crest reading La Roche College Visitors Center, on a brick-look base",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.44.13 PM.png",
+  "files": [
+   {
+    "file": "la-roche-college-560.avif",
+    "w": 560,
+    "h": 644
+   }
+  ]
+ },
+ "mapleton-lane": {
+  "cap": "Mapleton Lane",
+  "alt": "Scalloped arch monument sign reading Mapleton Lane, 1192 River Road, between stacked stone-look pillars",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.45.01 PM.png",
+  "files": [
+   {
+    "file": "mapleton-lane-560.avif",
+    "w": 560,
+    "h": 384
+   },
+   {
+    "file": "mapleton-lane-1002.avif",
+    "w": 1002,
+    "h": 686
+   }
+  ]
+ },
+ "mcdonald-son": {
+  "cap": "McDonald and Son Funeral Home",
+  "alt": "Navy monument sign reading McDonald and Son Funeral Home and Crematory, on a brick base in a planted bed",
+  "tags": "brick",
+  "source": "gallery/Screenshot 2026-11-26 at 6.45.18 PM.png",
+  "files": [
+   {
+    "file": "mcdonald-son-560.avif",
+    "w": 560,
+    "h": 448
+   },
+   {
+    "file": "mcdonald-son-849.avif",
+    "w": 849,
+    "h": 680
+   }
+  ]
+ },
+ "mountain-lake": {
+  "cap": "Mountain Lake Apartments",
+  "alt": "White monument sign with a dark cap reading Mountain Lake Apartments, on a stone-look base among flowers",
+  "tags": "stone",
+  "source": "gallery/Screenshot 2026-11-26 at 6.46.06 PM.png",
+  "files": [
+   {
+    "file": "mountain-lake-560.avif",
+    "w": 560,
+    "h": 430
+   },
+   {
+    "file": "mountain-lake-890.avif",
+    "w": 890,
+    "h": 684
+   }
+  ]
+ },
+ "orthodontist-925": {
+  "cap": "925 Orthodontist",
+  "alt": "Arched monument sign reading 925 Orthodontist, Bradley D. Kaufman, D.D.S., between brick-look pillars",
+  "tags": "brick pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.47.14 PM.png",
+  "files": [
+   {
+    "file": "orthodontist-925-560.avif",
+    "w": 560,
+    "h": 422
+   },
+   {
+    "file": "orthodontist-925-900.avif",
+    "w": 900,
+    "h": 678
+   }
+  ]
+ },
+ "the-palms": {
+  "cap": "The Palms, in the shop",
+  "alt": "Monument sign with two palm trees reading The Palms, 7400 Pacific, finished in the workshop",
+  "tags": "letters shop",
+  "source": "gallery/Screenshot 2026-11-26 at 6.47.50 PM.png",
+  "files": [
+   {
+    "file": "the-palms-560.avif",
+    "w": 560,
+    "h": 358
+   },
+   {
+    "file": "the-palms-1024.avif",
+    "w": 1024,
+    "h": 656
+   }
+  ]
+ },
+ "pier-5350": {
+  "cap": "Pier 5350",
+  "alt": "Blue monument sign with large raised letters reading pier 5350 apartment homes",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.48.25 PM.png",
+  "files": [
+   {
+    "file": "pier-5350-560.avif",
+    "w": 560,
+    "h": 426
+   },
+   {
+    "file": "pier-5350-916.avif",
+    "w": 916,
+    "h": 696
+   }
+  ]
+ },
+ "pioneer-creek": {
+  "cap": "Pioneer Creek Townhomes, in the shop",
+  "alt": "Wood-look arched panel reading Pioneer Creek Townhomes on a fieldstone-look surround, in the workshop",
+  "tags": "stone shop",
+  "source": "gallery/Screenshot 2026-11-26 at 6.48.45 PM.png",
+  "files": [
+   {
+    "file": "pioneer-creek-560.avif",
+    "w": 560,
+    "h": 402
+   },
+   {
+    "file": "pioneer-creek-970.avif",
+    "w": 970,
+    "h": 696
+   }
+  ]
+ },
+ "rancho-cordova": {
+  "cap": "City of Rancho Cordova Police Department",
+  "alt": "Curved white monument numbered 2897 with two panels for the Rancho Cordova Police Department and the Sacramento County Sheriff",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.49.46 PM.png",
+  "files": [
+   {
+    "file": "rancho-cordova-560.avif",
+    "w": 560,
+    "h": 438
+   },
+   {
+    "file": "rancho-cordova-872.avif",
+    "w": 872,
+    "h": 684
+   }
+  ]
+ },
+ "ryland-law": {
+  "cap": "Ryland Law Firm",
+  "alt": "Wedge-shaped charcoal monument with raised letters reading Ryland Law Firm, 115 West Mark Street",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.50.36 PM.png",
+  "files": [
+   {
+    "file": "ryland-law-560.avif",
+    "w": 560,
+    "h": 344
+   },
+   {
+    "file": "ryland-law-1024.avif",
+    "w": 1024,
+    "h": 628
+   }
+  ]
+ },
+ "silon": {
+  "cap": "Silon",
+  "alt": "Red monument sign with white raised letters reading Silon, on a light block base",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.51.30 PM.png",
+  "files": [
+   {
+    "file": "silon-560.avif",
+    "w": 560,
+    "h": 446
+   },
+   {
+    "file": "silon-857.avif",
+    "w": 857,
+    "h": 684
+   }
+  ]
+ },
+ "smittys-bicycle": {
+  "cap": "Smitty’s Bicycle Shop and Locksmith",
+  "alt": "Shaped monument sign reading Smitty’s Bicycle Shop with a key-shaped Locksmith panel",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.52.25 PM.png",
+  "files": [
+   {
+    "file": "smittys-bicycle-560.avif",
+    "w": 560,
+    "h": 572
+   }
+  ]
+ },
+ "solid-rock-church": {
+  "cap": "Solid Rock Church",
+  "alt": "Monument sign reading Solid Rock Church between stone-look pillars, with snow on the ground",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.52.55 PM.png",
+  "files": [
+   {
+    "file": "solid-rock-church-560.avif",
+    "w": 560,
+    "h": 424
+   },
+   {
+    "file": "solid-rock-church-906.avif",
+    "w": 906,
+    "h": 688
+   }
+  ]
+ },
+ "spring-meadow": {
+  "cap": "Spring Meadow Leasing Office",
+  "alt": "Black panel with gold letters reading Spring Meadow Leasing Office, on a stone-look base in a flower bed",
+  "tags": "stone",
+  "source": "gallery/Screenshot 2026-11-26 at 6.53.12 PM.png",
+  "files": [
+   {
+    "file": "spring-meadow-560.avif",
+    "w": 560,
+    "h": 530
+   },
+   {
+    "file": "spring-meadow-727.avif",
+    "w": 727,
+    "h": 688
+   }
+  ]
+ },
+ "st-augustine": {
+  "cap": "St. Augustine at the Lake",
+  "alt": "Monument sign with a curved top reading St. Augustine at the Lake Apartment Homes, numbered 11001, behind flowers",
+  "tags": "",
+  "source": "gallery/Screenshot 2026-11-26 at 6.53.21 PM.png",
+  "files": [
+   {
+    "file": "st-augustine-560.avif",
+    "w": 560,
+    "h": 450
+   },
+   {
+    "file": "st-augustine-854.avif",
+    "w": 854,
+    "h": 686
+   }
+  ]
+ },
+ "sweden-village": {
+  "cap": "Sweden Village",
+  "alt": "Green panel reading Sweden Village, a residential community, beside a stacked stone-look pillar",
+  "tags": "stone pillars",
+  "source": "gallery/Screenshot 2026-11-26 at 6.54.23 PM.png",
+  "files": [
+   {
+    "file": "sweden-village-560.avif",
+    "w": 560,
+    "h": 316
+   },
+   {
+    "file": "sweden-village-1024.avif",
+    "w": 1024,
+    "h": 580
+   }
+  ]
+ },
+ "triple-t": {
+  "cap": "Triple T Transport",
+  "alt": "Oval monument sign numbered 433 reading Triple T Transport, on a stone-look base",
+  "tags": "stone letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.55.17 PM.png",
+  "files": [
+   {
+    "file": "triple-t-560.avif",
+    "w": 560,
+    "h": 488
+   },
+   {
+    "file": "triple-t-794.avif",
+    "w": 794,
+    "h": 692
+   }
+  ]
+ },
+ "tuscaloosa": {
+  "cap": "@tuscaloosa",
+  "alt": "Tall monument sign reading @tuscaloosa, Luxury Student Housing, 101, on a stone-look column",
+  "tags": "stone",
+  "source": "gallery/Screenshot 2026-11-26 at 6.55.32 PM.png",
+  "files": [
+   {
+    "file": "tuscaloosa-491.avif",
+    "w": 491,
+    "h": 692
+   }
+  ]
+ },
+ "valspar": {
+  "cap": "Valspar",
+  "alt": "Large white letters reading valspar standing on a low dark base on a lawn",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.55.49 PM.png",
+  "files": [
+   {
+    "file": "valspar-560.avif",
+    "w": 560,
+    "h": 418
+   },
+   {
+    "file": "valspar-913.avif",
+    "w": 913,
+    "h": 680
+   }
+  ]
+ },
+ "il-villaggio": {
+  "cap": "Il Villaggio Ristorante",
+  "alt": "Marble-look monument with gold letters reading Il Villaggio Ristorante and Elegant Banquets, Entrance 651",
+  "tags": "letters",
+  "source": "gallery/Screenshot 2026-11-26 at 6.56.07 PM.png",
+  "files": [
+   {
+    "file": "il-villaggio-529.avif",
+    "w": 529,
+    "h": 682
    }
   ]
  },
  "palos-hills": {
   "cap": "Palos Hills, lit at night",
   "alt": "Stone-look monument with a sweeping top reading Palos Hills, pride in progress, lit at night",
-  "tags": "lit stone",
+  "tags": "lit",
   "source": "https://www.impactsigns.com/wp-content/uploads/2026/08/Screenshot-2026-08-24-at-3.47.52-PM.png",
   "files": [
    {
@@ -415,137 +1147,6 @@
     "file": "palos-hills-1024.avif",
     "w": 1024,
     "h": 747
-   }
-  ]
- },
- "hyatt": {
-  "cap": "Manchester Grand Hyatt",
-  "alt": "Pale monument wall with dark letters reading Manchester Grand Hyatt San Diego, lit in the evening",
-  "tags": "lit letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2026/09/Screenshot-2026-09-20-at-3.40.44-PM.png",
-  "files": [
-   {
-    "file": "hyatt-560.avif",
-    "w": 560,
-    "h": 414
-   },
-   {
-    "file": "hyatt-1024.avif",
-    "w": 1024,
-    "h": 756
-   },
-   {
-    "file": "hyatt-1600.avif",
-    "w": 1600,
-    "h": 1182
-   }
-  ]
- },
- "elm-creek": {
-  "cap": "Elm Creek Apartments",
-  "alt": "Brown sign panel with gold metal letters reading Elm Creek Apartments on a stone monument wall",
-  "tags": "letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2026/08/image-2.jpeg",
-  "files": [
-   {
-    "file": "elm-creek-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "elm-creek-800.avif",
-    "w": 800,
-    "h": 600
-   }
-  ]
- },
- "smucker": {
-  "cap": "The J.M. Smucker Company",
-  "alt": "Long low monument wall reading The J.M. Smucker Company in front of a brick office building",
-  "tags": "letters",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2026/08/image.jpeg",
-  "files": [
-   {
-    "file": "smucker-560.avif",
-    "w": 560,
-    "h": 374
-   },
-   {
-    "file": "smucker-799.avif",
-    "w": 799,
-    "h": 533
-   }
-  ]
- },
- "shop-stacked-stone": {
-  "cap": "Stacked stone-look base, in the shop",
-  "alt": "A long stacked stone-look monument base with a dark cap in the workshop",
-  "tags": "stone shop",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/faux-stone-monument-stacked-long.jpg",
-  "files": [
-   {
-    "file": "shop-stacked-stone-560.avif",
-    "w": 560,
-    "h": 378
-   },
-   {
-    "file": "shop-stacked-stone-1024.avif",
-    "w": 1024,
-    "h": 692
-   }
-  ]
- },
- "ophelia-inlet": {
-  "cap": "Ophelia Inlet, in the shop",
-  "alt": "Monument sign with stone-look pillars and base and an arched face reading Ophelia Inlet, in the workshop",
-  "tags": "hdu stone shop",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/faux-stone-monument-2-pillars.jpg",
-  "files": [
-   {
-    "file": "ophelia-inlet-560.avif",
-    "w": 560,
-    "h": 419
-   },
-   {
-    "file": "ophelia-inlet-1024.avif",
-    "w": 1024,
-    "h": 767
-   }
-  ]
- },
- "shop-boulder": {
-  "cap": "Stone-look boulder on a stacked base, in the shop",
-  "alt": "A sculpted stone-look boulder on a stacked stone-look base in the workshop",
-  "tags": "stone shop",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/faux-stone-monument-single-boulder.jpg",
-  "files": [
-   {
-    "file": "shop-boulder-560.avif",
-    "w": 560,
-    "h": 711
-   },
-   {
-    "file": "shop-boulder-807.avif",
-    "w": 807,
-    "h": 1024
-   }
-  ]
- },
- "shop-arch-pillars": {
-  "cap": "Arched sign between pillars, before lettering",
-  "alt": "An unlettered arched monument face between two stone-look pillars in the workshop",
-  "tags": "hdu stone shop",
-  "source": "https://www.impactsigns.com/wp-content/uploads/2025/04/faux-stone-monument-2-pillars-1.jpg",
-  "files": [
-   {
-    "file": "shop-arch-pillars-560.avif",
-    "w": 560,
-    "h": 420
-   },
-   {
-    "file": "shop-arch-pillars-1024.avif",
-    "w": 1024,
-    "h": 768
    }
   ]
  }

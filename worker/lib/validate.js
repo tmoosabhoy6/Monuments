@@ -42,7 +42,7 @@ export function strictDesign(design) {
 }
 
 export function validateRequest(body) {
-  const type = body.type === 'drawing' ? 'drawing' : body.type === 'quote' ? 'quote' : null;
+  const type = ['quote', 'drawing', 'callback'].includes(body.type) ? body.type : null;
   if (!type) return { errors: ['type'] };
   const { d, errors } = contact(body, type);
   if (type === 'quote') {
@@ -58,6 +58,8 @@ export function validateRequest(body) {
     d.when = oneOf(body.when ?? '', WHEN, '');
     d.date = d.when === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(String(body.date || '')) ? body.date : '';
     d.heard = str(body.heard, LIMITS.heard);
+  } else if (type === 'callback') {
+    d.time = str(body.time, LIMITS.time);
   } else {
     d.notes = str(body.notes, LIMITS.notes);
   }

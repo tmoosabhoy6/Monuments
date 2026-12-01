@@ -224,6 +224,19 @@ test('the other forms succeed with a configured API', async () => {
   await page.locator('#dialog-invoice [data-form-result]').waitFor();
   assert.equal(await page.locator('#dialog-invoice [data-form-result]').textContent(),
     'We could not find an open invoice with that number and email. Check the invoice email we sent you, or call (555) 010-0199.');
+  // leave your number: a name and a phone are required, then the request is sent as a call-back
+  await page.goto(ok.server.url + '/about/');
+  await page.locator('#cb-name').scrollIntoViewIfNeeded();
+  await page.fill('#cb-name', 'Pat Lee'); await page.fill('#cb-phone', '12');
+  await page.click('form[data-form="callback"] button[type="submit"]');
+  assert.equal(await page.locator('#cb-phone-error').textContent(), 'Enter a phone number we can call, with the area code.');
+  await page.fill('#cb-phone', '(555) 010-0123'); await page.fill('#cb-time', 'Weekday mornings');
+  await page.click('form[data-form="callback"] button[type="submit"]');
+  const cbr = page.locator('.call-card [data-form-result]');
+  await cbr.waitFor();
+  assert.equal(await cbr.textContent(), 'Thank you. We will call you at (555) 010-0123 within one business day. Your reference is MS-7K4Q2P.');
+  const cb = calls.filter((c) => c[0] === 'requests').at(-1)[1];
+  assert.deepEqual([cb.type, cb.name, cb.phone, cb.time], ['callback', 'Pat Lee', '(555) 010-0123', 'Weekday mornings']);
   await context.close();
 });
 
@@ -383,7 +396,7 @@ test('with JavaScript disabled, all content, prices and drawings are present', a
   assert.equal(await p.locator('.steps .step').first().evaluate((el) => getComputedStyle(el).opacity), '1', 'nothing waits on a script to appear');
   assert.equal(await p.locator('[data-ways] svg[role="img"]').count(), 5);
   const homeText = await p.locator('main').textContent();
-  for (const s of ['less than 2% of their business', 'Nothing is set in stone.', 'No charge for design.', 'No charge for revisions.', 'Four to five weeks for production and delivery']) assert.ok(homeText.includes(s), s);
+  for (const s of ['less than 2% of their business', 'Nothing is set in stone.', 'No charge for design.', 'No charge for revisions.', 'From idea to your monument sign:', 'Proof for your approval', 'Let’s talk about your sign.']) assert.ok(homeText.includes(s), s);
   await home.context.close();
   const pricing = await open(env.browser, env.server.url + '/pricing/', { js: false });
   assert.equal(await pricing.page.locator('.sizer-art svg[role="img"]').count(), 4);
@@ -393,20 +406,22 @@ test('with JavaScript disabled, all content, prices and drawings are present', a
   await pricing.context.close();
   const proc = await open(env.browser, env.server.url + '/process/', { js: false });
   const text = await proc.page.locator('main').textContent();
-  for (const s of ['Tell us what you want on the sign', 'Give us an approximate size', 'Send us your contact info', 'Small deposit, then design', 'Proof approval, production and delivery',
-    'Your sign is covered for five years', 'send us photos within 14 days', 'refund your deposit in full']) assert.ok(text.includes(s), s);
-  assert.equal(await proc.page.locator('.steps-full .step').count(), 5);
+  for (const s of ['Tell us what you want on your sign', 'Give us an approximate size', 'Share your contact info', 'Proof for your approval', 'Production and delivery',
+    'Lead time is 4 to 6 weeks, depending on your monument.', 'Your sign is covered for five years', 'send us photos within 14 days']) assert.ok(text.includes(s), s);
+  const stepsText = await proc.page.locator('.path').textContent();
+  assert.ok(!/deposit|purchase/i.test(stepsText), 'the five steps mention no deposit and no purchase');
+  assert.equal(await proc.page.locator('.path .path-step').count(), 5);
   await proc.context.close();
   const contact = await open(env.browser, env.server.url + QUOTE, { js: false });
   const ct = await contact.page.locator('main').textContent();
   for (const s of ['Tell us about your sign', 'Get in touch', 'Call (555) 010-0199 or email hello@example.com.']) assert.ok(ct.includes(s), s);
   await contact.context.close();
   const gal = await open(env.browser, env.server.url + '/gallery/', { js: false });
-  assert.equal(await gal.page.locator('[data-gallery] li img').count(), 30);
+  assert.equal(await gal.page.locator('[data-gallery] li img').count(), 66);
   await gal.context.close();
   const q = await open(env.browser, env.server.url + '/questions/', { js: false });
   const qt = await q.page.locator('main').textContent();
-  for (const s of ['Do you only make monument signs?', 'Four to five weeks for production and delivery', 'There is no charge for design and no charge for revisions.']) assert.ok(qt.includes(s), s);
+  for (const s of ['Do you only make monument signs?', '4 to 6 weeks for production and delivery', 'There is no charge for design and no charge for revisions.']) assert.ok(qt.includes(s), s);
   await q.context.close();
 });
 
@@ -451,14 +466,14 @@ test('the menu, the hero photographs, the sign drawn five ways, the gallery and 
   assert.equal(await page.locator('.menu a[aria-current="page"]').textContent(), 'About Us', 'the current page is marked in the menu');
   await page.goto(env.server.url + '/', { waitUntil: 'networkidle' });
   // the hero deck: the next button deals the top photograph to the back and the plate names the new one
-  assert.equal(await page.locator('[data-deck-cap]').textContent(), 'Village of Indian Head Park');
+  assert.equal(await page.locator('[data-deck-cap]').textContent(), 'The Townes at Mount Hermon');
   await page.click('[data-deck-next]');
-  await page.waitForFunction(() => document.querySelector('[data-deck-cap]').textContent === 'Yorktown Apartments Welcome Center');
+  await page.waitForFunction(() => document.querySelector('[data-deck-cap]').textContent === 'Hoffman DiMuzio Law Offices');
   assert.equal(await page.locator('.deck-card >> nth=1').getAttribute('data-pos'), '0');
-  assert.equal(await page.locator('.deck-card >> nth=0').getAttribute('data-pos'), '6');
+  assert.equal(await page.locator('.deck-card >> nth=0').getAttribute('data-pos'), '13');
   await page.click('[data-deck-prev]');
-  assert.equal(await page.locator('[data-deck-cap]').textContent(), 'Village of Indian Head Park');
-  assert.equal(await page.locator('[data-deck-count]').textContent(), '1 / 7');
+  assert.equal(await page.locator('[data-deck-cap]').textContent(), 'The Townes at Mount Hermon');
+  assert.equal(await page.locator('[data-deck-count]').textContent(), '1 / 14');
   // the same sign drawn five ways
   await page.click('[data-way-pick="3"]');
   assert.equal(await page.locator('[data-way="3"]').evaluate((el) => el.classList.contains('is-on')), true);
@@ -474,7 +489,7 @@ test('the menu, the hero photographs, the sign drawn five ways, the gallery and 
   assert.equal(await page.locator('[data-sizer-pick="96x48"]').getAttribute('aria-pressed'), 'true');
   // the gallery: filters and the lightbox
   await page.goto(env.server.url + '/gallery/', { waitUntil: 'networkidle' });
-  await page.click('[data-filter="lit"]');
+  await page.click('[data-filter="shop"]');
   const shown = await page.locator('[data-gallery] li:not([hidden])').count();
   assert.ok(shown > 0 && shown < (await page.locator('[data-gallery] li').count()), 'the filter narrows the grid');
   await page.click('[data-gallery] li:not([hidden]) .gallery-item >> nth=0');

@@ -96,6 +96,10 @@ arched top, the shape of a sign face, on a gilded base line.
 
 - **Buttons:** pills; solid gold is primary, green is secondary, white with a green ring is tertiary. Hover lifts and deepens the colour.
 - **Photo deck:** stacked prints with white borders; the top one is dealt to the back.
+  Any number of cards (`{{@deck:sizes|id|...}}`); the home page holds 14, About 7.
+- **Step path:** the five steps in full (`steps-detail` partial): gilded numerals joined by a thin
+  gold line, one white card per step, a mint panel for the upgrade options.
+- **Call panel:** a phone button beside a white "Leave your number" card (`call` partial).
 - **Scene:** sky over lawn with a sun; holds the illustrated signs (`scripts/lib/sign-art.js`).
 - **Size picker:** a scene showing one size to scale beside a six-foot figure; cards carry every price.
 - **Steps:** white cards with gold numerals, joined by arrows on pale gold discs.

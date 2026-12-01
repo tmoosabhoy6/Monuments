@@ -340,6 +340,39 @@ pricing and process pages.
 Deployed 2026-11-28 on the owner's instruction (bundled Worker, version
 3d889491-a263-48b0-804e-43b02f0d3c2b); live pages load without console errors at desktop and phone width.
 
+## Owner's photographs and copy changes (owner, 2026-12-01)
+
+The owner uploaded 67 photographs to `gallery/` and put 14 of them, their top picks, at the
+repository root, with six numbered changes and the HDU text.
+
+- Photographs: all `gallery/` screenshots are converted to AVIF (560 and up to 1024 wide) with
+  captions, alt text and filter tags in `src/static/photos/manifest.json`; the impactsigns.com set is
+  removed from the site. Kept: the Palos Hills night photograph, for the illuminated-face upgrade only
+  (no new photograph shows a lit sign); it is not in the gallery. Left out: Five Star Espresso Lounge
+  (6.36.48), lettering on a building, which CLAUDE.md rules out. The gallery holds 66, top picks first;
+  filters are now Faux stone, Brick look, Pillars, Raised letters, In the shop. The root copies stay
+  where the owner put them; the build reads `gallery/` through the manifest.
+- Home: the photo deck now holds the 14 top picks ("Top 7", then "even though they might be more than 7").
+  Every other photograph on the site was swapped for one of the owner's.
+- About: new lede ("Most sign shops make many kinds of signs. We chose one, and we do it to
+  perfection. Every day."); "We make monument signs. Nothing else." now stands beside a deck of 7 top
+  picks with the four highlight points under it ("Nationwide service" now reads delivery to your door);
+  "Why we only do monuments" is replaced by "From idea to your monument sign: 5 simple steps".
+- Steps: the owner's five steps in full (`src/partials/steps-detail.html`) on About and Process; the
+  home page's short steps use the same titles. No deposit and no "purchase" in any step (a browser
+  test checks). The contact page's "What happens next", the design-services intro and the Q&A answer
+  "Can we see our sign before it is built?" no longer mention a deposit. Not changed: the deposit
+  policy, cancellation policy, "How do we pay?" and the pricing section "A small deposit starts your
+  design" (owner to confirm whether a deposit is still taken and when).
+- Call to action (`src/partials/call.html`) on Home, About and Process: the owner's sentence, a call
+  button and a "Leave your number" form (name, phone, best time). It posts `type: "callback"` to
+  `/api/requests`; the Worker saves it and emails the business only. Needs D1 migration
+  `worker/migrations/0002_callback_requests.sql` applied before deploying.
+- `lead_time` is "4 to 6 weeks" everywhere it was "four to five weeks".
+- Products: "What is a routed HDU monument sign?" with the owner's text; the Q&A answer "What is HDU?"
+  follows it.
+- Checks: 33/33 unit, 15/15 browser, rules, size, scroll, accessibility audit. Not deployed.
+
 ## Skills used (SPEC §13)
 
 - frontend-design (Anthropic): used for the build; its planning step skipped because SPEC §5–6

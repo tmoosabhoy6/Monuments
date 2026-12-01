@@ -277,6 +277,13 @@ export function initForms(store, site) {
     else show(form, `<p>${esc(failure(res.status))}</p>`);
   });
 
+  // leave your number and we call you
+  handle('callback', async (form, d) => {
+    const res = await sendRequest(form, 'callback', { name: d.name, phone: d.phone, time: d.time });
+    if (res.ok) show(form, `<p>${esc(fmt(M.callbackSent, { phone: d.phone, reference: res.data.reference }))}</p>`, { replace: true });
+    else show(form, `<p>${esc(failure(res.status))}</p>`);
+  });
+
   // approval drawing (from the builder or the title block)
   handle('drawing', async (form, d) => {
     const logo = store.logo ? [store.logo.file] : [];

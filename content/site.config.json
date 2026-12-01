@@ -9,7 +9,7 @@
   "hours": { "value": "", "confirmed": false },
   "mailing_address": { "value": "", "confirmed": false },
 
-  "lead_time": { "value": "four to five weeks", "confirmed": false },
+  "lead_time": { "value": "4 to 6 weeks", "confirmed": false },
   "response_time": { "value": "one business day", "confirmed": false },
   "drawing_turnaround": { "value": "three business days", "confirmed": false },
   "warranty_years": { "value": "five", "confirmed": false },
@@ -18,7 +18,7 @@
   "permit_statement": { "value": "", "confirmed": false },
   "other_shops_share": { "value": "less than 2%", "confirmed": false },
   "design_deposit": { "value": "a small deposit", "confirmed": false },
-  "photo_source": { "value": "Photographs taken from impactsigns.com on the owner's instruction (2026-11-27). Confirm the right to publish them before launch.", "confirmed": false },
+  "photo_source": { "value": "Photographs supplied by the owner in gallery/ (2026-12-01); one lit photograph (Palos Hills) still from impactsigns.com. Confirm the right to publish them before launch.", "confirmed": false },
   "privacy_text": { "value": "We use the details you give us only to quote, draw, build, deliver and install your sign, and to take payment. We do not sell them. Payments are handled by Stripe; we never see your card number.", "confirmed": false },
 
   "features": {
@@ -140,7 +140,7 @@
         { "q": "Do you only make monument signs?", "a": "Yes. It is the whole business. We do not make banners, vehicle wraps or storefront signs, which is how we keep getting better at this one thing." },
         { "q": "How much does a monument sign cost?", "a": "Standard sizes and upgrades are priced on the Pricing page. Your proposal gives the exact price for your sign, and anything unusual is quoted individually." },
         { "q": "Do we need to know the size and design before we start?", "a": "No. An approximate size is enough to begin. Size and design can change during the proposal and design phase, and there is no charge for design or for revisions." },
-        { "q": "Can we see our sign before it is built?", "a": { "value": "Yes. After {{design_deposit}}, your designer sends visuals and works with you until you are 100% happy. Nothing is built until you approve the proof.", "confirmed": false } },
+        { "q": "Can we see our sign before it is built?", "a": { "value": "Yes. Your designer prepares a proof and works with you until you are 100% happy. Nothing is built until you approve the proof.", "confirmed": false } },
         { "q": "How long does it take?", "a": "{{lead_time|cap}} for production and delivery, from the day you approve your proof." },
         { "q": "Can you send samples?", "a": "Yes. If samples would help you decide, we can send samples for your project." },
         { "q": "We need signs for several entrances. Can you do that?", "a": "Yes. Tell us how many and where in the contact form. We price a set together." },
@@ -150,7 +150,7 @@
     {
       "group": "The sign",
       "items": [
-        { "q": "What is HDU?", "a": "High-density urethane: a dense board made for outdoor signs. It has no grain and takes up almost no water, so it carves cleanly and holds its shape outdoors." },
+        { "q": "What is HDU?", "a": "High-Density Urethane, a premium closed-cell composite made for outdoor signs. We precision-route your text and logo into a solid HDU panel, then prime and paint it in your colors. HDU doesn’t absorb moisture, so it won’t rot, warp, crack, split or peel, and it keeps its shape, its detail and its finish season after season." },
         { "q": "Can you match our logo and colors?", "a": "Yes. Send your logo as a PDF if you have one, and your paint codes. If you have no logo, send the text and we design it for you." },
         { "q": "Single-sided or double-sided?", "a": "A single-sided sign suits a spot where everyone approaches from one direction or the sign sits against a backdrop. A double-sided sign stands at a right angle to the road so it reads from both directions." },
         { "q": "Can you make a custom shape?", "a": "Yes. Send a sketch or a photo through the contact form." },

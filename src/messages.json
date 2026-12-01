@@ -14,6 +14,7 @@
   "formOff": "This form is not switched on yet. Call {{phone}} or email {{email}}.",
   "failed": "This did not go through. Try again, or call {{phone}}.",
   "drawingSent": "Drawing requested. We will email it to {email} within {{drawing_turnaround}}.",
+  "callbackSent": "Thank you. We will call you at {phone} within {{response_time}}. Your reference is {reference}.",
   "quoteSent": "Quote request sent. We will reply to {email} within {{response_time}}. Your reference is {reference}.",
   "fileFailed": "Your request was sent, but {filename} did not upload. Reply to our confirmation email with the file attached.",
   "copied": "Link copied",
@@ -29,6 +30,7 @@
     "zip": "Enter the five-digit ZIP code where the sign will stand.",
     "details": "Tell us what the sign should say.",
     "number": "Enter the invoice number.",
+    "phone": "Enter a phone number we can call, with the area code.",
     "files": "Up to five files, 25 MB each."
   }
 }

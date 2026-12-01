@@ -1,4 +1,4 @@
-// POST /api/requests: a quote or approval-drawing request.
+// POST /api/requests: a quote, approval-drawing or call-back request.
 // Validates on the server, writes to D1 first, then emails the business and the customer.
 import { json, notConfigured, invalid, forbidden, has, readJson, siteUrl, clientIp } from '../lib/http.js';
 import { verifyToken, signFileLink, reference as newReference } from '../lib/sign.js';
@@ -54,7 +54,8 @@ export async function create(request, env, ctx) {
     ctx.waitUntil((async () => {
       const fileLinks = await Promise.all(files.map(async (f) => ({ name: f.name || f.key, url: await signFileLink(base, f.key, env.SIGNING_SECRET) })));
       const biz = toBusiness({ kind: v.type, name: d.name, reference, fields: d, design: v.design, fileLinks, base });
-      await trySend(env, { to: env.NOTIFY_EMAIL || tokens.email, ...biz, replyTo: d.email });
+      await trySend(env, { to: env.NOTIFY_EMAIL || tokens.email, ...biz, replyTo: d.email || undefined });
+      if (!d.email) return;   // a call-back request leaves only a phone number
       const mine = v.type === 'quote' ? quoteReceived({ name: d.name, reference }) : drawingReceived({ name: d.name, reference, link });
       await trySend(env, { to: d.email, ...mine, replyTo: env.NOTIFY_EMAIL || tokens.email });
     })());

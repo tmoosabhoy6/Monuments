@@ -1,6 +1,6 @@
 // Field rules shared by the browser forms and the Worker (which repeats every one). Pure.
 
-export const LIMITS = { name: 120, organization: 160, email: 200, phone: 40, notes: 4000, details: 4000, width: 40, height: 40, heard: 200, number: 60 };
+export const LIMITS = { name: 120, organization: 160, email: 200, phone: 40, notes: 4000, details: 4000, width: 40, height: 40, heard: 200, number: 60, time: 120 };
 export const MAX_FILES = 5;
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 export const FILE_TYPES = {
@@ -16,6 +16,8 @@ export const CHECKS = {
   zip: (v) => /^\d{5}$/.test(str(v)),
   details: (v) => str(v).length >= 1 && str(v).length <= LIMITS.details,
   number: (v) => str(v).length >= 1 && str(v).length <= LIMITS.number,
+  // a number someone can dial: 7 to 15 digits, with any spaces, dashes, dots or brackets
+  phone: (v) => str(v).length <= LIMITS.phone && /^[0-9+().\-\s]*$/.test(str(v)) && /^\d{7,15}$/.test(str(v).replace(/\D/g, '')),
 };
 
 // Which fields each form requires; the message keys match messages.json -> errors.
@@ -25,6 +27,7 @@ export const REQUIRED = {
   reserve: ['name', 'email', 'zip'],
   'email-design': ['email'],
   invoice: ['number', 'email'],
+  callback: ['name', 'phone'],
 };
 
 export const NEED = ['monument', 'several', 'more', 'other'];

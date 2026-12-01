@@ -428,7 +428,7 @@
   .deck-card[data-pos="1"] { transform: translate(5.5%, -3%) rotate(3.6deg) scale(0.965); z-index: 5; }
   .deck-card[data-pos="2"] { transform: translate(-5%, -5.5%) rotate(-6.5deg) scale(0.935); z-index: 4; }
   .deck-card[data-pos="3"] { transform: translate(8.5%, -7.5%) rotate(8.5deg) scale(0.9); z-index: 3; }
-  .deck-card[data-pos="4"], .deck-card[data-pos="5"], .deck-card[data-pos="6"] { transform: translate(0, -6%) rotate(0deg) scale(0.86); z-index: 2; opacity: 0; }
+  .deck-card[data-pos]:not([data-pos="0"], [data-pos="1"], [data-pos="2"], [data-pos="3"]) { transform: translate(0, -6%) rotate(0deg) scale(0.86); z-index: 2; opacity: 0; }
   .deck-card.is-leaving { transform: translate(-70%, 6%) rotate(-22deg) scale(0.96); opacity: 0; z-index: 7; transition: transform 700ms var(--ease-in-out), opacity 500ms ease-in 200ms; }
   .deck:hover .deck-card[data-pos="1"] { transform: translate(8%, -4%) rotate(6deg) scale(0.965); }
   .deck:hover .deck-card[data-pos="2"] { transform: translate(-8%, -7%) rotate(-9.5deg) scale(0.935); }
@@ -517,6 +517,49 @@
     .step-n { grid-row: span 3; min-width: 1.05em; }
     .step-arrow { top: calc(100% + 8px); left: calc(50% - 15px); transform: rotate(90deg); }
   }
+
+  /* ----- the five steps in full: gilded numerals on a line, one card each ----- */
+  .path { --num: clamp(58px, 7vw, 96px); --gap-y: clamp(18px, 2vw, 28px); display: grid; gap: var(--gap-y); max-width: 1080px; }
+  .path-step { position: relative; display: grid; grid-template-columns: var(--num) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 36px); align-items: start; }
+  .path-step:not(:last-child)::before { content: ""; position: absolute; left: calc(var(--num) / 2 - 1px); top: calc(var(--num) * 0.95 + 10px); bottom: calc(-1 * var(--gap-y) + 10px); width: 2px; border-radius: 2px; background: var(--gold-disc); }
+  .path-n { font-family: var(--serif); font-weight: 760; font-size: calc(var(--num) * 0.92); line-height: 0.95; letter-spacing: -0.04em; color: var(--gold-ink); text-align: center; font-variant-numeric: lining-nums; }
+  .path-card { padding: clamp(22px, 2.6vw, 38px); background: var(--white); border-radius: var(--r-m); box-shadow: var(--shadow-s); transition: box-shadow 400ms ease-out; }
+  .path-card:hover { box-shadow: var(--shadow-m); }
+  .path-card h3 { font-size: clamp(1.3125rem, 2vw, 1.625rem); line-height: 1.2; }
+  .path-card > p { margin-top: var(--s-12); font-size: 1.0625rem; color: var(--ink-soft); max-width: 40em; }
+  .path-card a { color: var(--sign-green); font-weight: 600; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .path-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(18px, 2.4vw, 36px); margin-top: var(--s-24); }
+  .path-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+  .path-list .icon { width: 26px; height: 26px; padding: 5px; border-radius: 999px; color: var(--gold-ink); background: var(--gold-disc); }
+  .path-extra { margin-top: var(--s-24); padding: clamp(18px, 2vw, 26px); border-radius: var(--radius); background: var(--mint); }
+  .path-extra h4 { font-family: var(--serif); font-weight: 700; font-size: 1.1875rem; color: var(--sign-green); }
+  .path-extra > p { margin-top: 4px; color: var(--ink-soft); }
+  .path-extra ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(18px, 2.4vw, 36px); margin-top: var(--s-16); }
+  .path-extra li { font-size: 1rem; line-height: 1.5; color: var(--ink); }
+  .path-extra strong { display: block; color: var(--sign-green); }
+  @media (max-width: 759.98px) {
+    .path-list, .path-extra ul { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 559.98px) {
+    .path { --num: 44px; }
+    .path-step { gap: 12px; }
+    .path-card { padding: 20px 18px; }
+  }
+
+  /* ----- a phone conversation: call, or leave a number ----- */
+  .call-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--gap); align-items: center; }
+  .call-copy .lede { margin-top: var(--s-24); max-width: 30em; color: var(--ink); }
+  .call-card { position: relative; background: var(--white); border-radius: var(--r-l); padding: clamp(22px, 3vw, 44px); box-shadow: var(--shadow-l); overflow: hidden; }
+  .call-card-title { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .call-card > .muted { margin-top: 4px; }
+  .call-form { display: grid; gap: var(--s-16); margin-top: var(--s-24); }
+  .call-form .actions { margin-top: var(--s-8); }
+  @media (max-width: 899.98px) { .call-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 559.98px) { .call-form .btn, .call-copy .btn { width: 100%; } }
+
+  /* ----- about: the title beside a deck of photographs, the four points beneath ----- */
+  .about-banner .display { font-size: clamp(2.75rem, 5.2vw, 4.75rem); }
+  .about-banner .banner-points { margin-top: clamp(40px, 5vw, 72px); }
 
   /* ----- nothing is set in stone: the same sign, pictured five ways ----- */
   .stone-title { font-size: clamp(2.75rem, 6vw, 5.25rem); line-height: 0.98; letter-spacing: -0.038em; }
