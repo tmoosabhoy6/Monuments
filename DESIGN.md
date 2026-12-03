@@ -51,9 +51,10 @@ spacing:
 
 National Monument (owner, 2026-12-03; redesigned with Hallmark the same day). A stonecutter's
 catalogue: warm paper, the logo's navy set large in Besley, red kept for the one action and the
-numerals, hairline rules instead of floating cards, the owner's photographs set flat and big. It
-refuses the generated look the owner objected to: pills on everything, icon coins, soft-shadow
-cards, tilted photo fans, marquees, hover lifts and spring easing.
+numerals, hairline rules instead of floating cards, the owner's photographs set big. It refuses the
+generated look the owner objected to: pills on everything, icon coins, soft-shadow cards, hover
+lifts and spring easing. The owner asked for the fanned photo deck and the drifting photo strips
+back (2026-12-03): they show the work, so they stay, each with a pause.
 
 ## Logo
 
@@ -79,8 +80,8 @@ sky band (`.section-sage`). No gradients on grounds. Text is `ink` or `ink-soft`
 
 ### Named Rules
 - **Nothing dark.** No dark sections or footers; the owner asked for light colors.
-- **Flat colour.** No gradients, shines or coloured glows on navy or red. Only the illustrated
-  signs (sky, lawn, the lit face's lamp) use gradients, because they picture a place.
+- **Flat colour.** No gradients, shines or coloured glows on navy or red. The one gradient is the
+  lit sign's lamp glow in its proof drawing, because it pictures light.
 - **Every colour is a token.** No colour literal past the `:root` block.
 
 ## Typography
@@ -111,18 +112,31 @@ stage) 6px. No pills, no arches on photographs.
 - **Buttons:** square-shouldered. Solid red is primary, solid navy is secondary, a navy outline is
   tertiary. Hover deepens the colour; the trailing arrow nudges 3px. No lift, no shadow.
 - **Text link:** navy, 1px underline, a red arrow at text size.
-- **Photo viewer** (`{{@deck}}`): one photograph at a time with its name, count and two square
-  buttons beneath; the next photograph cross-fades in. It never turns by itself.
+- **Photo deck** (`{{@deck}}`): photographs as prints in a white mat, fanned in a pile; every 4.4
+  seconds the top one is dealt to the back. Beneath: its name, the count, a pause button and two
+  square buttons. It rests while hovered, focused, off screen or under reduced motion, and stops for
+  good once someone chooses a photograph.
+- **Photo strips** (`{{@marquee}}`, home only): two rows of captioned photographs drifting in
+  opposite directions (90 s and 110 s a loop, transform only). They rest on hover, focus and off
+  screen, stand still under reduced motion, and a "Pause the photographs" button stops them.
 - **Share figures:** "2%" and "100%" set in Besley at display size on two rules, the "us" rule red.
 - **Steps:** five columns, each a red numeral, a title and a line, on a navy rule; a numbered list
   on phones. **Step path** (`steps-detail`): the same, one row per step, full detail.
-- **Points, ticks, promises, price lists, contact list:** rows on hairlines, no cards.
+- **Points, ticks, price lists, contact list:** rows on hairlines, no cards.
 - **Catalogue cards** (upgrades, shapes): picture, title, line, price on a rule; the title is the
-  link, stretched over the item.
+  link, stretched over the item. The four top shapes are photographs of real signs with that top
+  (Silon, Geneva Park, Bluefield Manor, Belmont College).
 - **Chips:** 4px controls with a hairline; the chosen one is solid navy.
 - **Gallery:** a grid of photographs, each captioned beneath; filters are chips.
-- **Scene:** sky over lawn; holds the illustrated signs (`scripts/lib/sign-art.js`).
-- **Size picker:** a scene showing one size to scale beside a six-foot figure; a ruled list carries every price, the chosen row marked by a red edge.
-- **Motion:** one reveal on wide screens (a block settles 16px as it scrolls into view, hidden only
+- **Proof:** a sign drawn the way a customer's proof is drawn, on white stock with a hairline:
+  the sketcher's own elevation drawing (`draw.js`: ink outlines, flat paint, routed letters with
+  their cast shadow, coursed stone, a hatched grade line, architect's dimension ticks), composed by
+  `scripts/lib/sign-art.js` for the five ways, the sizes, the lit face and the LED board. Sample
+  wording "Alder Creek", as in the sketcher. No sky, lawn, sheen or toy-like scenery.
+- **Size picker:** a proof of one size to scale beside a six-foot scale figure, the face
+  dimensioned (dimensions hidden on phones); a ruled list carries every price, the chosen row
+  marked by a navy edge.
+- **Motion:** the deck and the strips above, the five ways turning every 2.8 seconds until someone
+  chooses, the LED board's message drifting; and one reveal on wide screens (a block settles 16px as it scrolls into view, hidden only
   while the script runs); ease-out only; nothing listens to scroll; everything still under reduced
   motion; phones get no reveal.

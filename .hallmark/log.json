@@ -1,5 +1,25 @@
 [
  {
+  "shape": "stonecutter catalogue (kept)",
+  "theme": "brand",
+  "prompt": "remove the set-in-stone ticks, the draft notice and utility line; bring back the photo deck and strips; make the sign examples authentic",
+  "signature": "real monument photographs and the sketcher proof drawing",
+  "imagery": "owner photographs; proof drawings from draw.js",
+  "entry": "photographs back, proofs instead of illustrations",
+  "waived": [
+   "80",
+   "59",
+   "39b",
+   "83",
+   "78",
+   "44c",
+   "79",
+   "77"
+  ],
+  "date": "2026-12-03",
+  "mode": "build"
+ },
+ {
   "shape": "stonecutters-catalogue",
   "theme": "brand",
   "axes": "light/slab-serif/chromatic-red",

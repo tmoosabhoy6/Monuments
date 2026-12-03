@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve as resolveConfig, tokensFrom, fillTokens } from '../src/js/builder/config.js';
 import { defaults as defaultState } from '../src/js/builder/state.js';
 import { sizeWords, ftIn, installSection } from '../src/js/builder/draw.js';
-import { signArt } from './lib/sign-art.js';
+import { sameSignWays, sizeProofs, litProof, ledProof } from './lib/sign-art.js';
 import { quote, money } from '../src/js/builder/pricing.js';
 import * as R from './lib/render.js';
 
@@ -206,6 +206,14 @@ function frame(arg = '') {
   return `<figure class="frame frame-${shape}"${mode ? '' : ' data-reveal="frame"'}><div class="frame-clip">${photo(`${id}|${sizes}|${mode}`)}</div><figcaption>${R.esc(photos[id].cap)}</figcaption></figure>`;
 }
 // {{@deck:sizes|id|id|...}}: a deck of photographs; the top card is the page's largest paint.
+// Two strips of photographs that drift slowly across the page; the second copy of each strip is
+// decorative and hidden from assistive technology, so the loop is seamless.
+function marquee(arg = '') {
+  const [dir, ...ids] = arg.split('|');
+  const item = (id, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}><figure class="mq-item"><div class="frame-clip">${photo(`${id}|(min-width: 1200px) 340px, 260px|${hidden ? 'deco' : ''}`)}</div><figcaption>${R.esc(photos[id].cap)}</figcaption></figure></li>`;
+  return `<div class="marquee marquee-${dir}" data-marquee><ul class="marquee-track">${ids.map((id) => item(id, false)).join('')}${ids.map((id) => item(id, true)).join('')}</ul></div>`;
+}
+
 function deck(arg = '') {
   const [sizes, ...ids] = arg.split('|');
   const cards = ids.map((id, i) => `<figure class="deck-card" data-pos="${i}" data-cap="${R.esc(photos[id].cap)}">${photo(`${id}|${sizes}|${i === 0 ? 'first' : i < 4 ? 'eager' : ''}`)}</figure>`).join('\n          ');
@@ -216,6 +224,7 @@ function deck(arg = '') {
         <div class="deck-bar">
           <p class="deck-plate"><span data-deck-cap>${R.esc(photos[ids[0]].cap)}</span><span class="deck-count" data-deck-count>1 / ${ids.length}</span></p>
           <div class="deck-nav">
+            <button type="button" class="round-btn deck-play" data-deck-play aria-pressed="false" aria-label="Pause the photographs"><svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5v11l9-5.5z" fill="currentColor"/></svg></button>
             <button type="button" class="round-btn is-prev" data-deck-prev aria-label="Previous photograph">${ARROW}</button>
             <button type="button" class="round-btn" data-deck-next aria-label="Next photograph">${ARROW}</button>
           </div>
@@ -247,35 +256,38 @@ const galleryFilters = () => `<div class="filters" role="group" aria-label="Filt
 // The share of an ordinary sign shop's work that is monuments.
 const shareTiles = (config.other_shops_share.match(/\d+/) || [])[0];
 
-// The same sign pictured five ways: nothing is set in stone until the proof is approved.
+// The same sign drawn five ways, in the sketcher's drawing: nothing is set in stone until the
+// proof is approved.
 const WAYS = [
-  ['Flat top, on a base', { shape: 'flat', base: 'plain', pillars: 'none', field: 'navy', letters: 'ivory' }],
-  ['Arched, on a stone-look base', { shape: 'arch', base: 'stone', pillars: 'none', field: 'green', letters: 'gold' }],
-  ['Peaked, with pillars', { shape: 'peak', base: 'stone', pillars: 'flat', field: 'burgundy', letters: 'gold' }],
-  ['Shouldered, on posts', { shape: 'shoulder', base: 'posts', pillars: 'none', field: 'ivory', letters: 'green' }],
-  ['Arched, with peaked pillars', { shape: 'arch', base: 'stone', pillars: 'peak', field: 'teal', letters: 'gold' }],
+  ['Flat top, on a base', { shape: 'flat', base: 'plain', pillars: 'none', field: 'navy', raised: 'white' }],
+  ['Arched, on a stone-look base', { shape: 'arch', base: 'stone', pillars: 'none', field: 'green', raised: 'ivory' }],
+  ['Peaked, with pillars', { shape: 'peak', base: 'stone', pillars: 'flat', field: 'burgundy', raised: 'ivory' }],
+  ['Shouldered, on posts', { shape: 'shoulder', base: 'posts', pillars: 'none', field: 'sand', raised: 'bronze' }],
+  ['Arched, with peaked pillars', { shape: 'arch', base: 'stone', pillars: 'peak', field: 'slate', raised: 'ivory' }],
 ];
 function ways() {
-  const frame = { x: -64, y: -78, w: 128, h: 88 };
-  const svgs = WAYS.map(([label, o], i) => `<div class="way${i === 0 ? ' is-on' : ''}" data-way="${i}">${signArt({ uid: `w${i}`, w: 64, h: 38, frame, ...o, label: `A monument sign pictured as: ${label.toLowerCase()}` })}</div>`).join('');
+  const draw = sameSignWays(config, state0, WAYS.map(([, o]) => o));
+  const svgs = WAYS.map(([label], i) => `<div class="way${i === 0 ? ' is-on' : ''}" data-way="${i}">${draw[i](`Drawing of a monument sign: ${label.toLowerCase()}`)}</div>`).join('');
   const chips = WAYS.map(([label], i) => `<button type="button" class="chip${i === 0 ? ' is-on' : ''}" data-way-pick="${i}" aria-pressed="${i === 0}">${label}</button>`).join('');
-  return `<div class="ways" data-ways><div class="ways-stage scene">${svgs}</div><div class="ways-picks" role="group" aria-label="Picture the same sign another way">${chips}</div></div>`;
+  return `<div class="ways" data-ways><div class="ways-stage proof">${svgs}</div><div class="ways-picks" role="group" aria-label="Draw the same sign another way">${chips}</div></div>`;
 }
-// The four top shapes, each pictured.
-const shapeArt = (shape) => signArt({ uid: `s-${shape}`, w: 60, h: 36, shape, base: 'stone', field: 'navy', letters: 'ivory', lines: ['Your Name'], frame: { x: -44, y: -66, w: 88, h: 74 } });
 
-// Standard sizes, pictured to one scale beside a six-foot figure; the cards beside it carry every price.
+// Standard sizes, drawn to one scale beside a six-foot figure; the cards beside it carry every price.
 function sizer() {
   const P = config.pricing, sizes = P.sizes, on = Math.min(2, sizes.length - 1);
-  const frame = { x: -112, y: -102, w: 224, h: 112 };
   const cell = (v, plus) => (v == null ? 'With your proposal' : (plus ? '+' : '') + money(v));
-  const arts = sizes.map((x, i) => `<div class="sizer-art${i === on ? ' is-on' : ''}" data-sizer-art="${x.id}">${signArt({ uid: `z${i}`, w: x.face_w, h: x.face_h, frame, person: -94, dims: [ftIn(x.face_w), ftIn(x.face_h)], label: `A ${sizeWords(x)} monument sign beside a six-foot figure` })}</div>`).join('');
+  const drawings = sizeProofs(config, state0, (x) => `Drawing of a ${sizeWords(x)} monument sign beside a six-foot figure`);
+  const arts = sizes.map((x, i) => `<div class="sizer-art${i === on ? ' is-on' : ''}" data-sizer-art="${x.id}">${drawings[i]}</div>`).join('');
   const cards = sizes.map((x, i) => `<li><button type="button" class="size-card${i === on ? ' is-on' : ''}" data-sizer-pick="${x.id}" aria-pressed="${i === on}">` +
     `<span class="size-name">${sizeWords(x)}</span>` +
     `<span class="size-figs"><span><small>Single-sided</small><b class="money">${cell(x.single)}</b></span><span><small>Double-sided</small><b class="money">${cell(x.double)}</b></span><span><small>Installation</small><b class="money">${cell(x.install, true)}</b></span></span>` +
     `</button></li>`).join('');
-  return `<div class="sizer" data-sizer><div class="sizer-stage scene">${arts}</div><ul class="size-cards">${cards}</ul></div>`;
+  return `<div class="sizer" data-sizer><div class="sizer-stage proof">${arts}</div><ul class="size-cards">${cards}</ul></div>`;
 }
+
+const LED_MESSAGES = ['Open house Saturday', 'Services at 9 and 11', 'Welcome home'];
+const litArt = () => `<div class="proof proof-card">${litProof(config, state0, 'Drawing of a monument sign with a face lit from inside')}</div>`;
+const ledArt = () => `<div class="proof proof-card">${ledProof(config, state0, 'Drawing of a monument sign with an LED message board below the name', LED_MESSAGES)}</div>`;
 
 function sizeTable() {
   const P = config.pricing;
@@ -293,13 +305,15 @@ const SLOTS = {
   photo: (page, arg) => photo(arg),
   frame: (page, arg) => frame(arg),
   deck: (page, arg) => deck(arg),
+  marquee: (page, arg) => marquee(arg),
   prints: (page, arg) => `<div class="prints" aria-hidden="true">${arg.split('|').map((id) => photo(`${id}|280px|eager deco`)).join('')}</div>`,
   preload: (page, arg) => `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(arg.split('|')[0])}" imagesizes="${R.esc(arg.split('|')[1] || '100vw')}" fetchpriority="high">`,
   cap: (page, arg) => R.esc(photos[arg].cap),
   share_num: () => (shareTiles ? `${shareTiles}%` : 'A sliver'),
   ways: () => ways(),
   sizer: () => sizer(),
-  shape_art: (page, arg) => shapeArt(arg),
+  lit: () => litArt(),
+  led: () => ledArt(),
   size_table: () => sizeTable(),
   price: (page, arg) => price(arg),
   price_from: () => money(Math.min(...config.pricing.sizes.map((s2) => s2.single).filter((v) => v != null))),
@@ -308,7 +322,6 @@ const SLOTS = {
   gallery_filters: () => galleryFilters(),
   assets: () => assetsHead,
   robots: (page) => (DRAFT || page.noindex ? '<meta name="robots" content="noindex">\n' : ''),
-  draft_notice: () => (DRAFT ? '<div class="draft-notice"><p class="wrap">Draft site. Prices and terms shown are samples.</p></div>\n' : ''),
   contact_extra: () => contactExtra,
   portal_link: () => (portalUrl ? `<li><a href="${R.esc(portalUrl)}">See your orders and payments</a></li>` : ''),
   form_extras: () => R.formExtras(tokens),

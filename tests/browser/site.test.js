@@ -396,7 +396,7 @@ test('with JavaScript disabled, all content, prices and drawings are present', a
   assert.equal(await p.locator('.steps .step').first().evaluate((el) => getComputedStyle(el).opacity), '1', 'nothing waits on a script to appear');
   assert.equal(await p.locator('[data-ways] svg[role="img"]').count(), 5);
   const homeText = await p.locator('main').textContent();
-  for (const s of ['less than 2% of their business', 'Nothing is set in stone.', 'No charge for design.', 'No charge for revisions.', 'From idea to your monument sign:', 'Proof for your approval', 'Let’s talk about your sign.']) assert.ok(homeText.includes(s), s);
+  for (const s of ['less than 2% of their business', 'Nothing is set in stone.', 'No charge for design or revisions', 'From idea to your monument sign:', 'Proof for your approval', 'Let’s talk about your sign.']) assert.ok(homeText.includes(s), s);
   await home.context.close();
   const pricing = await open(env.browser, env.server.url + '/pricing/', { js: false });
   assert.equal(await pricing.page.locator('.sizer-art svg[role="img"]').count(), 4);

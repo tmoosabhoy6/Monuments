@@ -457,6 +457,40 @@ kept; the system and the composition changed. `DESIGN.md` is rewritten to match.
 - Hallmark records live in `.hallmark/` (the log is kept; screenshots and before/after records are
   git-ignored). `.hallmark/compare.html` shows before and after side by side.
 
+## Photographs back, proofs instead of illustrations (owner, 2026-12-03, after the Hallmark redesign)
+
+"Remove the two check lines in set in stone, and remove the draft site thing and the 2 lines
+underneath, and also bring back the rotating images and slideshow stuff, that stuff was great, like
+the band of images. Also the examples we show in the different types of signs look really AI built;
+I need a more authentic feel, they look like toys." The owner's word reverses part of the Hallmark
+redesign above.
+
+- **Removed:** the two ticks under "Nothing is set in stone" ("No charge for design." / "No charge
+  for revisions."; the promise still stands in the hero facts, the close and the footer). The draft
+  notice bar and the utility line under it (tagline, phone, email); the header is now the first
+  thing on the page. The phone and email stay in the menu, the call section, the close and the
+  footer. The `draft` flag still makes the build noindex and still blocks `build:production`; only
+  the visible bar is gone (`draft_notice` slot removed from `build.js`).
+- **Restored:** the fanned photo deck in the hero, dealing its top photograph to the back every 4.4
+  s; the two drifting photo strips under the hero (same sixteen photographs, now captioned beneath,
+  flat corners); the five ways turning every 2.8 s. All rest on hover, focus and off screen, stand
+  still under reduced motion and stop once someone chooses. New: a pause button in the deck's bar
+  and a "Pause the photographs" button under the strips (WCAG 2.2.2).
+- **Sign examples, made authentic:** the cartoon scenes from `sign-art.js` (sky, lawn, sheen,
+  rounded blob stones, a grey silhouette) are gone.
+  - The four top shapes on products are now photographs of real signs: Silon (flat), Geneva Park
+    (arched), Bluefield Manor (peaked), Belmont College (shouldered).
+  - The five ways, the size picker, the lit face and the LED board are drawn as proofs in the
+    sketcher's own drawing (`draw.js` now exports `monument` and `grade`; `sign-art.js` composes
+    them): ink outlines, the sign shop's paint colours, routed letters with their cast shadow,
+    coursed stone, a hatched grade line, architect's dimension ticks, on white stock. The size
+    picker draws a six-foot scale figure and dimensions the face; the LED board's message is a lit
+    dot matrix that drifts. Sample wording is "Alder Creek", as in the sketcher.
+- Checks: 33/33 unit, 15/15 browser (the no-JS test now looks for "No charge for design or
+  revisions" instead of the two removed ticks), rules, size, accessibility, scroll. Hallmark lint
+  0 FAIL, 0 REFLEX across the ten pages, links 33/33 kept; waivers updated (80 for the proofs, 59
+  for the strips under the hero; 81 dropped).
+
 ## Skills used (SPEC §13)
 
 - frontend-design (Anthropic): used for the build; its planning step skipped because SPEC §5–6
@@ -475,6 +509,10 @@ kept; the system and the composition changed. `DESIGN.md` is rewritten to match.
 - Hallmark v2.0.0 (`nutlope/hallmark`, installed globally with `npx skills add nutlope/hallmark -g`):
   the 2026-12-03 audit and full redesign. `sloplint.mjs --render --before`, then `--kept` against
   ten pages, and a fresh-context finish review. Its stamp, waivers and answers head `site.css`.
+- Impeccable and frontend-design (2026-12-03, the photographs-back pass): the craft floor and the
+  subject-first brief; their launcher could not run here (permission denied), so PRODUCT.md and
+  DESIGN.md were read directly. The direction taken from them: show the trade's own artefacts (real
+  photographs, the proof drawing) instead of a picture of a sign.
 
 ## Declined suggestions
 

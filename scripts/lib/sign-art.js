@@ -1,105 +1,128 @@
-// Illustrated monument signs for the marketing pages, drawn at build time as SVG.
-// Unlike the sketcher's elevation drawing (src/js/builder/draw.js) this is a picture, not a
-// document: painted faces with a sheen, gilded lettering, stone with tone, a soft ground shadow.
-// Units are inches; y runs up as negative, the ground is y = 0. Pure: no clock, no randomness.
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const n = (v) => Number(v.toFixed(2));
+// Sign drawings for the marketing pages, made at build time from the sketcher's own drawing
+// language (src/js/builder/draw.js): ink outlines, flat paint, routed lettering with its cast
+// shadow, coursed stone, a hatched grade line and architect's dimension ticks. They read as the
+// proof a customer is sent, not as a picture of a place. Pure: no clock, no randomness.
+import { geometry, monument, grade, lineWidthEm, ftIn, COLOR } from '../../src/js/builder/draw.js';
 
-export const PAINT = { green: '#1F4A3A', navy: '#0E4979', burgundy: '#6A2430', charcoal: '#2B3033', teal: '#1E5A5F', ivory: '#F5EFDD' };
-const STONE = ['#CFC8B8', '#BDB5A3', '#DAD4C6', '#C6BCA8', '#B3AB99'];
+const n = (v) => { const r = Math.round(v * 100) / 100; return Object.is(r, -0) ? '0' : String(r); };
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const NSS = 'vector-effect="non-scaling-stroke"';
+const stroke = (c, w) => `stroke="${c}" stroke-width="${w}" ${NSS}`;
+const SAMPLE = ['Alder Creek'];
 
-// The outline of a sign face between x0..x1, from its bottom yb up to its highest point yt.
-function facePath(x0, x1, yb, yt, shape) {
-  const w = x1 - x0, h = yb - yt, cx = (x0 + x1) / 2;
-  if (shape === 'arch') { const r = h * 0.17; return `M${n(x0)} ${n(yb)}V${n(yt + r)}Q${n(cx)} ${n(yt - r)} ${n(x1)} ${n(yt + r)}V${n(yb)}Z`; }
-  if (shape === 'peak') { const r = h * 0.2; return `M${n(x0)} ${n(yb)}V${n(yt + r)}L${n(cx)} ${n(yt)}L${n(x1)} ${n(yt + r)}V${n(yb)}Z`; }
-  if (shape === 'shoulder') { const r = h * 0.16, s = w * 0.11; return `M${n(x0)} ${n(yb)}V${n(yt + r)}H${n(x0 + s)}V${n(yt)}H${n(x1 - s)}V${n(yt + r)}H${n(x1)}V${n(yb)}Z`; }
-  return `M${n(x0)} ${n(yb)}V${n(yt)}H${n(x1)}V${n(yb)}Z`;
+// A state's geometry, moved so the drawing is centred on x = cx.
+function placed(state, config, cx = 0) {
+  const g0 = geometry(state, config, 0);
+  return geometry(state, config, cx - (g0.visLeft + g0.visRight) / 2);
 }
 
-// A block of coursed stone: rows of rounded stones in a few tones, laid deterministically.
-function stones(x, y, w, h, seed) {
-  let out = `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="1" fill="#A79F8D"/>`;
-  const rows = Math.max(2, Math.round(h / 5.2)), rh = h / rows;
-  let k = seed;
-  for (let r = 0; r < rows; r++) {
-    let cx = x + (r % 2 ? -3.5 : 0);
-    while (cx < x + w - 0.5) {
-      k = (k * 73 + 41) % 97;
-      const sw = 6.5 + (k % 5) * 1.5;
-      const a = Math.max(cx, x + 0.5), b = Math.min(cx + sw, x + w - 0.5);
-      if (b - a > 1.4) out += `<rect x="${n(a + 0.35)}" y="${n(y + r * rh + 0.45)}" width="${n(b - a - 0.7)}" height="${n(rh - 0.8)}" rx="1.1" fill="${STONE[k % STONE.length]}"/>`;
-      cx += sw;
-    }
-  }
-  return out;
-}
-
-// One sign. Options: w, h (face, inches), shape, base (stone | plain | posts), pillars (none | flat | peak),
-// field (a PAINT key), letters (gold | ivory | green), lines (one or two), frame {x,y,w,h} to share a scale,
-// person (draw a six-foot figure at this x), dims (label the face width and height), label (alt text).
-export function signArt(o) {
-  const { uid, w = 72, h = 42, shape = 'arch', base = 'stone', pillars = 'none', field = 'navy', letters = 'ivory', lines = ['Your Name', 'Here'], frame = null, person = null, dims = null, label = '' } = o;
-  const bh = base === 'posts' ? 16 : Math.max(12, Math.round(h * 0.34));
-  const x0 = -w / 2, x1 = w / 2, yb = -bh, yt = -(bh + h);
-  const pw = pillars === 'none' ? 0 : Math.max(11, w * 0.17), ph = bh + h * 0.9;
-  const half = w / 2 + (pw ? pw + 3 : 4);
-  const fieldHex = PAINT[field] || field;
-  const light = field === 'ivory';
-  const m = Math.max(2.4, w * 0.045);
-  const letterFill = letters === 'gold' ? '#D9B85E' : letters === 'green' ? PAINT.green : '#FBF7EA';
-  const shade = light ? 'rgb(255 255 255 / 0.7)' : 'rgb(0 0 0 / 0.38)';
-
-  let s = `<defs>` +
-    `<linearGradient id="${uid}-trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#E9E1CB"/></linearGradient>` +
-    `<linearGradient id="${uid}-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.12"/></linearGradient>` +
-    `<radialGradient id="${uid}-sh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#17231D" stop-opacity="0.34"/><stop offset="1" stop-color="#17231D" stop-opacity="0"/></radialGradient>` +
-    `</defs>`;
-  s += `<ellipse cx="0" cy="1.4" rx="${n(half * 1.12)}" ry="${n(3.2 + w * 0.02)}" fill="url(#${uid}-sh)"/>`;
-  if (person !== null) {
-    s += `<g fill="#A9BDB1"><circle cx="${n(person)}" cy="-66.5" r="5"/><path d="M${n(person - 8)} -44q0-15 8-15t8 15v19q0 3-3 3v22h-4v-21h-2v21h-4v-22q-3 0-3-3z"/></g>` +
-      `<text class="art-dim" x="${n(person)}" y="-76" text-anchor="middle" font-size="4.6">6 ft</text>`;
-  }
-  // what it stands on
-  if (base === 'posts') {
-    for (const px of [x0 + w * 0.14, x1 - w * 0.14]) s += `<rect x="${n(px - 2.6)}" y="${n(yt + h * 0.22)}" width="5.2" height="${n(-(yt + h * 0.22))}" fill="url(#${uid}-trim)" stroke="#CFC6AE" stroke-width="0.4"/>`;
-  } else if (base === 'stone') {
-    s += stones(x0 - 2.5, yb, w + 5, bh, 7 + w) + `<rect x="${n(x0 - 4)}" y="${n(yb - 2.2)}" width="${n(w + 8)}" height="2.6" rx="0.6" fill="url(#${uid}-trim)" stroke="#CFC6AE" stroke-width="0.35"/>`;
-  } else {
-    s += `<rect x="${n(x0 - 2.5)}" y="${n(yb)}" width="${n(w + 5)}" height="${n(bh)}" fill="url(#${uid}-trim)" stroke="#CFC6AE" stroke-width="0.4"/>` +
-      `<rect x="${n(x0 - 4)}" y="${n(yb - 2.2)}" width="${n(w + 8)}" height="2.6" rx="0.6" fill="url(#${uid}-trim)" stroke="#CFC6AE" stroke-width="0.35"/>`;
-  }
-  // pillars with their caps
-  if (pw) {
-    for (const [i, px] of [x0 - pw - 1.5, x1 + 1.5].entries()) {
-      s += stones(px, -ph, pw, ph, 11 + i * 17);
-      s += pillars === 'peak'
-        ? `<path d="M${n(px - 2)} ${n(-ph)}H${n(px + pw + 2)}L${n(px + pw / 2)} ${n(-ph - pw * 0.42)}Z" fill="url(#${uid}-trim)" stroke="#CFC6AE" stroke-width="0.35"/>`
-        : `<rect x="${n(px - 2)}" y="${n(-ph - 3)}" width="${n(pw + 4)}" height="3.4" rx="0.7" fill="url(#${uid}-trim)" stroke="#CFC6AE" stroke-width="0.35"/>`;
-    }
-  }
-  // the face: a trim, the painted field, a sheen
-  const faceBottom = base === 'posts' ? yb - 2 : yb - 2.2;
-  s += `<path d="${facePath(x0, x1, faceBottom, yt, shape)}" fill="url(#${uid}-trim)" stroke="#CFC6AE" stroke-width="0.45"/>`;
-  const inner = facePath(x0 + m, x1 - m, faceBottom - m, yt + m * 1.25, shape);
-  s += `<path d="${inner}" fill="${fieldHex}"/><path d="${inner}" fill="url(#${uid}-sheen)"/>`;
-  // lettering, sized to fit, with the shadow a routed letter casts
-  const text = lines.filter(Boolean);
-  const longest = Math.max(...text.map((l) => l.length), 4);
-  const fs = Math.min(h * (text.length > 1 ? 0.25 : 0.3), (w - m * 2 - 7) / (longest * 0.7));
-  const mid = (faceBottom + yt) / 2 + (shape === 'flat' ? 0 : h * 0.045);
-  text.forEach((line, i) => {
-    const y = mid + (i - (text.length - 1) / 2) * fs * 1.14 + fs * 0.34;
-    s += `<text class="art-t" x="${n(fs * 0.035)}" y="${n(y + fs * 0.05)}" text-anchor="middle" font-size="${n(fs)}" fill="${shade}">${esc(line)}</text>` +
-      `<text class="art-t" x="0" y="${n(y)}" text-anchor="middle" font-size="${n(fs)}" fill="${letterFill}">${esc(line)}</text>`;
-  });
-  if (dims) {
-    const dy = yt - 7, dx = half + 5;
-    s += `<g class="art-rule"><path d="M${n(x0)} ${n(dy)}H${n(x1)}M${n(x0)} ${n(dy - 2)}v4M${n(x1)} ${n(dy - 2)}v4M${n(dx)} ${n(yb - 2.2)}V${n(yt)}M${n(dx - 2)} ${n(yb - 2.2)}h4M${n(dx - 2)} ${n(yt)}h4"/></g>` +
-      `<text class="art-dim" x="0" y="${n(dy - 3)}" text-anchor="middle" font-size="5">${esc(dims[0])}</text>` +
-      `<text class="art-dim" x="${n(dx + 3)}" y="${n((yb + yt) / 2 + 1.6)}" font-size="5">${esc(dims[1])}</text>`;
-  }
-  const f = frame || { x: -half - 8, y: yt - 12, w: (half + 8) * 2, h: -yt + 12 + 8 };
+function svg(box, body, { label = '', cls = 'proof-svg' } = {}) {
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true" focusable="false"';
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="sign-art" viewBox="${n(f.x)} ${n(f.y)} ${n(f.w)} ${n(f.h)}" ${a11y}>${s}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="${n(box.x0)} ${n(box.y0)} ${n(box.x1 - box.x0)} ${n(box.y1 - box.y0)}" ${a11y}>${body}</svg>`;
+}
+
+// A frame around drawings up to halfW either side of x = 0 and maxH tall, padded to an aspect.
+function frameFor(halfW, maxH, aspect, pad = 0.14) {
+  const m = halfW * pad;
+  let x0 = -halfW - m, x1 = halfW + m, y0 = -maxH - m * 0.9;
+  const step = (x1 - x0) / 26;
+  const y1 = step * 0.34 * 1.5 + 0.6;
+  const w = x1 - x0, h = y1 - y0;
+  if (w / h > aspect) y0 -= w / aspect - h;
+  else { const extra = (h * aspect - w) / 2; x0 -= extra; x1 += extra; }
+  return { x0, x1, y0, y1 };
+}
+
+// The same sign drawn several ways, every drawing in one frame and at one scale.
+export function sameSignWays(config, defaults, ways, { aspect = 1.6 } = {}) {
+  const states = ways.map((o) => ({ ...defaults, size: '72x42', lines: SAMPLE, lettering: 'routed', ...o }));
+  const geos = states.map((s) => placed(s, config));
+  const halfW = Math.max(...geos.map((g) => Math.max(-g.visLeft, g.visRight)));
+  const maxH = Math.max(...geos.map((g) => -g.top));
+  const box = frameFor(halfW, maxH, aspect);
+  return states.map((s, i) => (label) => svg(box,
+    monument(geos[i], s, config, { simple: false, uid: `way${i}` }) + grade(box.x0, box.x1), { label }));
+}
+
+// An architect's scale figure, six feet tall, standing at x with feet on grade.
+function figure(x, fs) {
+  const body = `M${n(x - 8.4)} -35V-53.6Q${n(x - 8.4)} -59.4 ${n(x - 2.8)} -59.4H${n(x + 2.8)}Q${n(x + 8.4)} -59.4 ${n(x + 8.4)} -53.6V-35Z`;
+  const fill = `fill="${COLOR.paper}" ${stroke(COLOR.inkSoft, 1)}`;
+  return `<g class="scale-figure">` +
+    `<rect x="${n(x - 6.2)}" y="-38" width="5.4" height="38" rx="1" ${fill}/>` +
+    `<rect x="${n(x + 0.8)}" y="-38" width="5.4" height="38" rx="1" ${fill}/>` +
+    `<path d="${body}" ${fill}/>` +
+    `<circle cx="${n(x)}" cy="-66.6" r="5.2" ${fill}/>` +
+    `<text class="dim dims" x="${n(x)}" y="${n(-72 - fs * 0.9)}" font-size="${n(fs)}" text-anchor="middle">6 ft</text>` +
+    `</g>`;
+}
+
+// One dimension line from a to b along one axis, the figure set in a gap at its middle.
+function dimLine(axis, a, b, at, text, fs) {
+  const ink = `fill="none" ${stroke(COLOR.inkSoft, 1)}`, tick = `fill="none" ${stroke(COLOR.inkSoft, 1.75)}`;
+  const t = fs * 0.42, mid = (a + b) / 2;
+  if (axis === 'x') {
+    const gap = Math.max(fs * 0.36 * text.length, fs * 1.6);
+    return `<path d="M${n(a)} ${n(at - fs * 0.9)}V${n(at + fs * 0.9)}M${n(b)} ${n(at - fs * 0.9)}V${n(at + fs * 0.9)}M${n(a)} ${n(at)}H${n(mid - gap)}M${n(mid + gap)} ${n(at)}H${n(b)}" ${ink}/>` +
+      `<path d="M${n(a - t)} ${n(at + t)}l${n(2 * t)} ${n(-2 * t)}M${n(b - t)} ${n(at + t)}l${n(2 * t)} ${n(-2 * t)}" ${tick}/>` +
+      `<text class="dim" x="${n(mid)}" y="${n(at + fs * 0.36)}" font-size="${n(fs)}" text-anchor="middle">${esc(text)}</text>`;
+  }
+  const gap = fs * 1.1;
+  return `<path d="M${n(at - fs * 0.9)} ${n(a)}H${n(at + fs * 0.9)}M${n(at - fs * 0.9)} ${n(b)}H${n(at + fs * 0.9)}M${n(at)} ${n(a)}V${n(mid - gap)}M${n(at)} ${n(mid + gap)}V${n(b)}" ${ink}/>` +
+    `<path d="M${n(at - t)} ${n(a + t)}l${n(2 * t)} ${n(-2 * t)}M${n(at - t)} ${n(b + t)}l${n(2 * t)} ${n(-2 * t)}" ${tick}/>` +
+    `<text class="dim" x="${n(at + fs * 0.7)}" y="${n(mid + fs * 0.36)}" font-size="${n(fs)}">${esc(text)}</text>`;
+}
+
+// Every standard size in one frame at one scale, each beside the six-foot figure, with the face
+// dimensioned. Returns one drawing per size.
+export function sizeProofs(config, defaults, label) {
+  const sizes = config.pricing.sizes;
+  const stateOf = (id) => ({ ...defaults, size: id, lines: SAMPLE, lettering: 'routed', pillars: 'none', base: 'stone', shape: 'arch' });
+  const gap = 26, figX = 0;
+  const geos = sizes.map((s) => { const g0 = geometry(stateOf(s.id), config, 0); return geometry(stateOf(s.id), config, figX + 10 + gap - g0.visLeft); });
+  const maxRight = Math.max(...geos.map((g) => g.visRight));
+  const maxH = Math.max(...geos.map((g) => -g.top), 72);
+  const W = maxRight + 24;
+  const fs = W * 0.03;
+  const box = { x0: figX - 14, x1: maxRight + fs * 6, y0: -maxH - fs * 4.4 };
+  box.y1 = ((box.x1 - box.x0) / 26) * 0.34 * 1.5 + 0.6;
+  return sizes.map((s, i) => {
+    const g = geos[i], st = stateOf(s.id);
+    const dims = `<g class="dims">` +
+      dimLine('x', g.x, g.x + g.w, g.top - fs * 2.2, ftIn(g.w), fs) +
+      dimLine('y', g.T, g.T + g.h, g.visRight + fs * 1.6, ftIn(g.h), fs) + `</g>`;
+    return svg(box, figure(figX, fs) + monument(g, st, config, { simple: false, uid: `z${i}` }) + dims + grade(box.x0, box.x1), { label: label(s) });
+  });
+}
+
+// A face lit from inside: a pale face that gives off a warm light, dark lettering, a dark frame.
+export function litProof(config, defaults, label) {
+  const cfg = { ...config, paints: [...config.paints, { id: 'lamp', hex: '#FFF4D2' }] };
+  const st = { ...defaults, size: '72x42', shape: 'arch', base: 'stone', pillars: 'none', lines: SAMPLE, lettering: 'routed', field: 'lamp', raised: 'navy' };
+  const g = placed(st, cfg);
+  const box = frameFor(Math.max(-g.visLeft, g.visRight), -g.top, 4 / 3, 0.3);
+  const cy = g.T + g.h / 2 - g.rise / 2;
+  const glow = `<defs><radialGradient id="lit-glow"><stop offset="0" class="lit-glow-0"/><stop offset="1" class="lit-glow-1"/></radialGradient></defs>` +
+    `<ellipse cx="${n(g.x + g.w / 2)}" cy="${n(cy)}" rx="${n(g.w * 0.86)}" ry="${n(g.h * 1.15)}" fill="url(#lit-glow)"/>`;
+  return svg(box, glow + monument(g, st, cfg, { simple: false, uid: 'lit' }) + grade(box.x0, box.x1), { label });
+}
+
+// A name panel over a message board whose lit dots spell a message that drifts across it.
+export function ledProof(config, defaults, label, messages) {
+  const cfg = { ...config, pricing: { ...config.pricing, sizes: [{ id: 'led', face_w: 72, face_h: 30, base_h: 30 }] } };
+  const st = { ...defaults, size: 'led', shape: 'arch', base: 'plain', pillars: 'none', lines: SAMPLE, lettering: 'routed' };
+  const g = placed(st, cfg);
+  const box = frameFor(Math.max(-g.visLeft, g.visRight), -g.top, 4 / 3, 0.3);
+  // the screen sits in the base
+  const sx = g.x + 2, sw = g.w - 4, sy = -g.baseH + 5, sh = g.baseH - 10;
+  const fs = sh * 0.56, gapEm = 2.2;
+  const line = messages.join('   ');
+  const span = (lineWidthEm(line, true) + gapEm) * fs;
+  const copy = (k) => `<text x="${n(sx + 3 + k * span)}" y="${n(sy + sh / 2 + fs * 0.36)}" font-size="${n(fs)}">${esc(line)}</text>`;
+  const screen = `<defs><clipPath id="led-clip"><rect x="${n(sx)}" y="${n(sy)}" width="${n(sw)}" height="${n(sh)}"/></clipPath>` +
+    `<pattern id="led-dots" width="0.9" height="0.9" patternUnits="userSpaceOnUse"><circle cx="0.45" cy="0.45" r="0.34" class="led-dot"/></pattern></defs>` +
+    `<rect x="${n(sx)}" y="${n(sy)}" width="${n(sw)}" height="${n(sh)}" class="led-screen" ${stroke(COLOR.ink, 1.25)}/>` +
+    `<g clip-path="url(#led-clip)"><g class="led-msg" data-strip><rect x="${n(sx + 3)}" y="${n(sy)}" width="${n(span * 2)}" height="1" fill="none"/>` +
+    `<g class="led-type" fill="url(#led-dots)">${copy(0)}${copy(1)}</g></g></g>`;
+  return svg(box, monument(g, st, cfg, { simple: false, uid: 'led' }) + screen + grade(box.x0, box.x1), { label });
 }

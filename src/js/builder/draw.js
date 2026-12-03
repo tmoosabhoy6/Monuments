@@ -254,7 +254,7 @@ function face(g, state, config, { simple, uid, logo, intro }) {
 }
 
 // Grade line with 45-degree earth hatching beneath it, about 26 strokes across the drawing.
-function grade(x0, x1, count = 26) {
+export function grade(x0, x1, count = 26) {
   const step = (x1 - x0) / count, len = step * 0.34;
   let hatch = '';
   for (let x = x0 + step / 2; x < x1 - len; x += step) hatch += `M${n(x)} ${n(len * 1.5)}l${n(len)} ${n(-len)}`;
@@ -287,7 +287,7 @@ function dimensions(g, fs, intro) {
 }
 
 // The sign itself (no grade, no dimensions), at panel left edge g.x.
-function monument(g, state, config, opts) {
+export function monument(g, state, config, opts) {
   return base(g, state, opts.simple) + posts(g) + pillars(g, state, opts.simple) + face(g, state, config, opts);
 }
 

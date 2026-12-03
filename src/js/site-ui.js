@@ -1,5 +1,5 @@
 // Page behaviours: the menu, the hero's rotating photographs, the sign drawn five ways, moving
-// strips that rest while off screen, the pointer tilt, counters and the gallery.
+// strips that rest while off screen or when paused, counters and the gallery.
 // Everything here enhances complete static HTML; without it every page still reads and links work.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -29,7 +29,7 @@ export function initNav() {
 
 // A set of stacked panels shown one at a time, with buttons; turns by itself until someone chooses.
 function rotator(root, { panels, picks, interval, onShow }) {
-  let i = 0, timer = 0, held = false, chosen = true, seen = true;   // turns only when someone chooses
+  let i = 0, timer = 0, held = false, chosen = reduced.matches, seen = true;
   const show = (n) => {
     i = (n + panels.length) % panels.length;
     panels.forEach((p, k) => p.classList.toggle('is-on', k === i));
@@ -57,7 +57,7 @@ export function initDeck() {
   const cards = $$('.deck-card', root);
   const plate = $('[data-deck-cap]'), count = $('[data-deck-count]');
   const order = cards.map((_, i) => i);          // order[0] is the card on top
-  let timer = 0, held = false, chosen = true, seen = true, busy = false;   // turns only when someone chooses
+  let timer = 0, held = false, chosen = reduced.matches, seen = true, busy = false;
   // the photographs underneath are fetched only once the page has loaded
   cards.forEach((c) => { const img = $('img', c); if (img && img.loading === 'lazy') img.loading = 'eager'; });
   const place = () => {
@@ -78,10 +78,13 @@ export function initDeck() {
   const sync = () => {
     clearInterval(timer);
     if (!chosen && !held && seen && !document.hidden) timer = setInterval(next, 4400);
+    setPlay();
   };
   const area = root.closest('.deck-wrap') || root;
   root.addEventListener('click', () => { chosen = true; next(); sync(); });
-  const nextBtn = $('[data-deck-next]'), prevBtn = $('[data-deck-prev]');
+  const nextBtn = $('[data-deck-next]'), prevBtn = $('[data-deck-prev]'), playBtn = $('[data-deck-play]');
+  const setPlay = () => { if (playBtn) { playBtn.setAttribute('aria-pressed', String(chosen)); playBtn.setAttribute('aria-label', chosen ? 'Play the photographs' : 'Pause the photographs'); } };
+  if (playBtn) playBtn.addEventListener('click', (e) => { e.stopPropagation(); chosen = !chosen; setPlay(); if (!chosen) held = false; sync(); });
   if (nextBtn) nextBtn.addEventListener('click', () => { chosen = true; next(); sync(); });
   if (prevBtn) prevBtn.addEventListener('click', () => { chosen = true; prev(); sync(); });
   area.addEventListener('pointerenter', () => { held = true; sync(); });
@@ -113,8 +116,15 @@ export function initWays() {
   $$('[data-ways]').forEach((root) => rotator(root, { panels: $$('.way', root), picks: $$('[data-way-pick]', root), interval: 2800 }));
 }
 
-// ---------- moving strips rest while they are off screen ----------
+// ---------- moving strips rest while they are off screen, and on request ----------
 export function initStrips() {
+  const pause = $('[data-marquee-pause]');
+  if (pause) pause.addEventListener('click', () => {
+    const on = pause.getAttribute('aria-pressed') !== 'true';
+    pause.setAttribute('aria-pressed', String(on));
+    pause.textContent = on ? 'Play the photographs' : 'Pause the photographs';
+    pause.closest('[data-marquees]').classList.toggle('is-paused', on);
+  });
   const strips = $$('[data-marquee], [data-strip]');
   if (!strips.length) return;
   const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)));
