@@ -1,0 +1,46 @@
+[
+ {
+  "shape": "stonecutters-catalogue",
+  "theme": "brand",
+  "axes": "light/slab-serif/chromatic-red",
+  "hero": "split: headline beside one photograph viewer, facts on a rule",
+  "nav": "edge bar, logo left, seven links, one red action",
+  "footer": "mast on limestone",
+  "imagery": "owner photographs, flat, 4px",
+  "photos": [
+   "townes-mount-hermon",
+   "abtec",
+   "cvach-financial",
+   "fremont-pizzeria",
+   "corralitos-creek",
+   "solid-rock-church",
+   "pier-5350"
+  ],
+  "entry": "redesign full",
+  "fingerprint": "split-hero/type-figures/ruled-steps/form-on-band/switcher/catalogue-cards/mosaic/close",
+  "sections": [
+   "hero",
+   "share figures",
+   "steps",
+   "call",
+   "set in stone",
+   "upgrades",
+   "gallery",
+   "close"
+  ],
+  "signature": "the owner photographs shown flat and large, one at a time",
+  "waived": [
+   "80",
+   "39b",
+   "83",
+   "81",
+   "78",
+   "44c",
+   "79",
+   "77"
+  ],
+  "prompt": "redesign the site; it reads as generic AI output; make it polished and production ready",
+  "date": "2026-12-03",
+  "mode": "build"
+ }
+]

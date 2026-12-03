@@ -29,7 +29,7 @@ export function initNav() {
 
 // A set of stacked panels shown one at a time, with buttons; turns by itself until someone chooses.
 function rotator(root, { panels, picks, interval, onShow }) {
-  let i = 0, timer = 0, held = false, chosen = reduced.matches, seen = true;
+  let i = 0, timer = 0, held = false, chosen = true, seen = true;   // turns only when someone chooses
   const show = (n) => {
     i = (n + panels.length) % panels.length;
     panels.forEach((p, k) => p.classList.toggle('is-on', k === i));
@@ -57,7 +57,7 @@ export function initDeck() {
   const cards = $$('.deck-card', root);
   const plate = $('[data-deck-cap]'), count = $('[data-deck-count]');
   const order = cards.map((_, i) => i);          // order[0] is the card on top
-  let timer = 0, held = false, chosen = reduced.matches, seen = true, busy = false;
+  let timer = 0, held = false, chosen = true, seen = true, busy = false;   // turns only when someone chooses
   // the photographs underneath are fetched only once the page has loaded
   cards.forEach((c) => { const img = $('img', c); if (img && img.loading === 'lazy') img.loading = 'eager'; });
   const place = () => {

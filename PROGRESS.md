@@ -412,6 +412,51 @@ Workers Builds (build `npm run build`, deploy `npx wrangler deploy`, the static-
 push deployed itself: build 33272cb5 succeeded, deployed 2026-12-03 13:12 UTC; the live draft serves
 the new logo, favicon and colors.
 
+## Hallmark redesign (owner, 2026-12-03)
+
+"Use the skill to audit the website and redesign the parts it would like. Right now the site still
+looks like generic AI slop. Need it to look polished and production ready." The Hallmark skill
+(`nutlope/hallmark`, installed globally) ran a full redesign. Brand, page list, copy and wiring are
+kept; the system and the composition changed. `DESIGN.md` is rewritten to match.
+
+- **Audit (before):** 104 FAIL, 158 REFLEX across the ten marketing pages. Worst tells: soft-shadow
+  white cards everywhere, pills on non-controls, icons in tinted coins, hover lifts and image
+  zooms, spring easing, a tilted auto-playing photo deck, marquee photo walls, a scrolling word band,
+  100-tile counting boards, gradient washes, a floating pill header and floating call buttons.
+  Broken: focus rings that faded in, disabled buttons shown by opacity alone, captions and panels
+  hidden until a script ran, 59 colour literals outside the tokens.
+- **After:** 0 FAIL, 0 REFLEX (8 Reflex gates waived on the record in the CSS stamp, e.g. the
+  illustrated signs and the gallery's photo share). Links 33/33, fields 20/20, figures 19/19 kept.
+  A fresh-context finish review returned "fix" with 8 findings: 6 resolved, 1 partial (the thin
+  single/double-sided section on products, now set beside its heading), 1 left as is (the footer's
+  legal line, "All rights reserved", is not reworded).
+- **System:** warm paper `#FCFAF4`, limestone and pale sky bands, flat colour. Besley 600 for every
+  heading; Libre Franklin 400/600. Hairlines instead of cards; 4px controls and photographs, 6px
+  panels; one shadow for things that float (menu, dialogs, title bar). Red is only the primary
+  button and the step numerals; icons, arrows, ticks and link underlines are navy or ink. Ease-out
+  only; one reveal, on wide screens only.
+- **Removed from the markup:** the two marquee photo rows on home (and their hidden heading), the
+  scrolling word band, the 100-tile boards and the count-up figure, the floating call/email buttons
+  (the phone and email stay in the top bar, the menu and the footer). Removed from `build.js`: the
+  `marquee` and `tiles` helpers. The deck and the five-ways switcher no longer turn by themselves
+  (`site-ui.js`). Icons above the About and Installation point headings are gone. The upgrade
+  cards' heading is now the link (stretched over the item) instead of a hidden-text overlay.
+- **Recomposed:** home hero facts moved to a rule under the hero; the hero fills the first screen
+  (capped at 820px); inner banners put three photographs in a flat group (one tall, two stacked);
+  the products "Single-sided or double-sided" section sits beside its heading; the home mosaic's tall
+  slot holds the upright Cvach Financial photograph so no lettering is cropped.
+- **Not changed:** the copy (no line reworded), the sketcher at `/design/` beyond token-level styling,
+  the logo, the Open Graph image.
+- **Left for the owner:** "No charge for design or revisions" is stated in four places on home (hero
+  facts, the "set in stone" ticks, the close, the footer); dropping the two ticks would fix the
+  repetition but changes the owner's copy.
+- Checks: 33/33 unit, 15/15 browser, rules, size (CSS 11.4 KB, was 15.1), accessibility audit (no
+  touch target under 44px; worst text pair 6.54:1), scroll passed 3 of 3 runs. The scroll check is
+  flaky on throttled phones on both versions: the pre-redesign build passed 1 of 3 runs (worst frame
+  166 ms), the redesign 2 of 3 before its phone reveal was turned off and 3 of 3 after.
+- Hallmark records live in `.hallmark/` (the log is kept; screenshots and before/after records are
+  git-ignored). `.hallmark/compare.html` shows before and after side by side.
+
 ## Skills used (SPEC §13)
 
 - frontend-design (Anthropic): used for the build; its planning step skipped because SPEC §5–6
@@ -427,6 +472,9 @@ the new logo, favicon and colors.
 - design:accessibility-review and design:design-critique: final measured accessibility pass
   (`scripts/a11y-audit.js`) and the hierarchy check.
 - Cloudflare docs (MCP) for the assets, rate-limit and Email Service settings.
+- Hallmark v2.0.0 (`nutlope/hallmark`, installed globally with `npx skills add nutlope/hallmark -g`):
+  the 2026-12-03 audit and full redesign. `sloplint.mjs --render --before`, then `--kept` against
+  ten pages, and a fresh-context finish review. Its stamp, waivers and answers head `site.css`.
 
 ## Declined suggestions
 

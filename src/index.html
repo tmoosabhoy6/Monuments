@@ -17,20 +17,16 @@
           <a class="btn btn-primary btn-lg" href="/contact/"><span>Start your sign</span>{{> icon-arrow}}</a>
           <a class="btn btn-line btn-lg" href="/gallery/"><span>See the gallery</span></a>
         </div>
-        <ul class="hero-facts">
-          <li>{{> icon-drawing}}<span>No charge for design or revisions</span></li>
-          <li>{{> icon-calendar}}<span>{{lead_time|cap}} after proof approval</span></li>
-          <li>{{> icon-map}}<span>Optional installation nationwide</span></li>
-        </ul>
       </div>
-      {{@deck:(min-width: 900px) 40vw, 80vw|townes-mount-hermon|hoffman-dimuzio|american-refining|gallatin-center|ryland-law|cvach-financial|chelten|breezy-hill|pioneer-creek|the-palms|north-george-street|david-goldie-diamond|silon|spring-meadow}}
+      {{@deck:(min-width: 900px) 46vw, 92vw|townes-mount-hermon|hoffman-dimuzio|american-refining|gallatin-center|ryland-law|cvach-financial|chelten|breezy-hill|pioneer-creek|the-palms|north-george-street|david-goldie-diamond|silon|spring-meadow}}
     </div>
-  </section>
-
-  <section class="marquees" aria-labelledby="work-title">
-    <h2 class="visually-hidden" id="work-title">Monument signs we have made</h2>
-    {{@marquee:left|belmont-college|grove-park|village-of-hampshire|hawks-nest|mapleton-lane|branch-funeral-home|sweden-village|hickory-lake}}
-    {{@marquee:right|annapolis-enclave|fox-chase|brookwood|il-villaggio|geneva-park|triple-t|angola-beach|colonial-williamsburg}}
+    <div class="wrap">
+      <ul class="hero-facts">
+        <li>{{> icon-drawing}}<span>No charge for design or revisions</span></li>
+        <li>{{> icon-calendar}}<span>{{lead_time|cap}} after proof approval</span></li>
+        <li>{{> icon-map}}<span>Optional installation nationwide</span></li>
+      </ul>
+    </div>
   </section>
 
   <section class="section section-mist" aria-labelledby="share-title">
@@ -41,15 +37,13 @@
         <p data-reveal class="d1">That is why we are the best in the field, and why your sign comes out right.</p>
         <p class="actions d2" data-reveal><a class="text-link" href="/about/"><span>About us</span>{{> icon-arrow}}</a></p>
       </div>
-      <div class="share-boards" data-reveal="tiles">
+      <div class="share-boards" data-reveal>
         <div class="board board-them">
-          {{@tiles:them}}
           <p class="board-num">{{@share_num}}</p>
           <p><strong>A typical sign shop</strong> Monuments are {{other_shops_share}} of the business.</p>
         </div>
         <div class="board board-us">
-          {{@tiles:us}}
-          <p class="board-num"><span data-count="100">100</span>%</p>
+          <p class="board-num">100%</p>
           <p><strong>{{business_name}}</strong> Monuments are all we make.</p>
         </div>
       </div>
@@ -91,12 +85,6 @@
     </div>
   </section>
 
-  <div class="wordband" aria-hidden="true">
-    <div class="wordband-track" data-strip>
-      <ul><li>Routed HDU</li><li>Faux stone</li><li>Dimensional letters</li><li>Illuminated faces</li><li>LED screens</li><li>Nationwide</li></ul>
-      <ul><li>Routed HDU</li><li>Faux stone</li><li>Dimensional letters</li><li>Illuminated faces</li><li>LED screens</li><li>Nationwide</li></ul>
-    </div>
-  </div>
 
   <section class="section" aria-labelledby="gallery-title">
     <div class="wrap">
@@ -108,7 +96,7 @@
       </div>
       <ul class="mosaic" data-reveal="stagger">
         <li class="m-a"><a href="/gallery/">{{@photo:abtec|(min-width: 820px) 48vw, 100vw}}<span>{{@cap:abtec}}</span></a></li>
-        <li class="m-b"><a href="/gallery/">{{@photo:crestwood-forest|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:crestwood-forest}}</span></a></li>
+        <li class="m-b"><a href="/gallery/">{{@photo:cvach-financial|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:cvach-financial}}</span></a></li>
         <li><a href="/gallery/">{{@photo:fremont-pizzeria|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:fremont-pizzeria}}</span></a></li>
         <li><a href="/gallery/">{{@photo:corralitos-creek|(min-width: 820px) 24vw, 50vw}}<span>{{@cap:corralitos-creek}}</span></a></li>
       </ul>

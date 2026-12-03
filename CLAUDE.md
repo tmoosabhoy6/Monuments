@@ -25,9 +25,9 @@ every page except the sign sketcher at `/design/`, which still follows SPEC §6 
 4. Vanilla HTML, CSS and JavaScript. No frameworks, no CSS framework, no bundler, no npm code in
    the browser. Native ES modules. The build script uses Node built-ins only.
 5. 60fps scrolling, measured by `npm run check:scroll`: no scroll/wheel/touchmove listeners, no
-   parallax, no `background-attachment: fixed`, no `transition: all`. Gradients and soft shadows are
-   part of the look since the owner's 2026-11-27 "full permission" redesign (see DESIGN.md); blur and
-   backdrop-filter are kept off anything that is on screen while the page scrolls.
+   parallax, no `background-attachment: fixed`, no `transition: all`. Since the 2026-12-03 Hallmark
+   redesign the look is flat: hairlines instead of cards, one shadow for floating things (see
+   DESIGN.md); blur and backdrop-filter are kept off anything that is on screen while the page scrolls.
 
 Also: no financing, no competitor prices, no competitor trademarks, no unconfirmed facts. Copy on the
 marketing pages comes from the owner's 2026-11-27 brief; do not add claims it does not make (no years

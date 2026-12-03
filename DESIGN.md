@@ -6,108 +6,123 @@ colors:
   red: "#B3191F"
   red-deep: "#931419"
   red-ink: "#A3161C"
+  paper: "#FCFAF4"
+  white: "#FFFDF8"
   limestone: "#F7F0DC"
-  stone-disc: "#F4ECD6"
-  warm-white: "#FFFDF8"
-  sky-pale: "#EEF3F9"
-  sky-tint: "#DCE7F3"
-  sky-line: "#A9C3DC"
+  limestone-deep: "#EFE5CB"
+  sky-pale: "#EEF3F8"
   ink: "#13233A"
   ink-soft: "#4A5668"
-  rule: "#DCE3EC"
-  white: "#FFFFFF"
+  rule: "#E2D9C3"
+  rule-cool: "#D5DEE8"
+  rule-strong: "#8A8577"
 typography:
   display:
     fontFamily: "Besley"
-    fontWeight: 740
-    fontSize: "clamp(2.75rem, 6vw, 5.25rem)"
-    lineHeight: 0.98
-    letterSpacing: "-0.038em"
+    fontWeight: 600
+    fontSize: "clamp(2.75rem, 5vw, 4.75rem)"
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
   heading:
     fontFamily: "Besley"
-    fontWeight: 700
-    fontSize: "clamp(2.125rem, 4.2vw, 3.625rem)"
-    lineHeight: 1.04
-    letterSpacing: "-0.028em"
+    fontWeight: 600
+    fontSize: "clamp(2rem, 3.6vw, 3.25rem)"
+    lineHeight: 1.06
+    letterSpacing: "-0.022em"
   body:
     fontFamily: "Libre Franklin"
     fontWeight: 400
     fontSize: "1.0625rem"
     lineHeight: 1.65
 rounded:
-  control: "12px"
-  card: "22px"
-  panel: "34px"
-  pill: "999px"
+  control: "4px"
+  photo: "4px"
+  panel: "6px"
 spacing:
-  section: "clamp(76px, 10vw, 152px)"
-  gap: "clamp(32px, 5vw, 84px)"
-  gutter: "clamp(18px, 4vw, 56px)"
+  section: "clamp(72px, 9vw, 128px)"
+  gap: "clamp(32px, 5vw, 80px)"
+  grid-gap: "clamp(16px, 2vw, 24px)"
+  gutter: "clamp(20px, 4vw, 56px)"
 ---
 
 # Design System: Monument sign website
 
 ## Overview
 
-National Monument (owner, 2026-12-03). The palette is the logo's: flag navy and flag red on white,
-with the limestone of its pillars for warmth. Sunlit photographs of finished signs and soft depth.
-It refuses both the sign-shop template (stock hero, blocks of blue) and the minimal serif page; the
-red and blue stay in type, buttons and small marks, never full-bleed bands.
+National Monument (owner, 2026-12-03; redesigned with Hallmark the same day). A stonecutter's
+catalogue: warm paper, the logo's navy set large in Besley, red kept for the one action and the
+numerals, hairline rules instead of floating cards, the owner's photographs set flat and big. It
+refuses the generated look the owner objected to: pills on everything, icon coins, soft-shadow
+cards, tilted photo fans, marquees, hover lifts and spring easing.
 
 ## Logo
 
 The owner's logo, upscaled 4× (Real-ESRGAN) and cut out from its white ground (`brand/`). Header: a
-horizontal lockup, the mark beside the wordmark, 52px tall. Footer: the stacked logo as supplied,
-220px wide. Never recolored, stretched or set on a colored ground. Favicon: the mark alone.
+horizontal lockup, 44px tall. Footer: the stacked logo as supplied, 200px wide. Never recolored,
+stretched or set on a colored ground. Favicon: the mark alone.
 
 ## Colors
 
 ### Primary
-Navy is headings, links, money, the current-page pill and secondary actions. It is never a
-full-bleed ground.
+Navy is headings, links, money, the current-page underline, secondary buttons and selected chips.
+It is never a full-bleed ground.
 
 ### Secondary
-Red is a flat colour. Solid `red` fills the primary action (white text; hover `red-deep`); `red-ink`
-sets step numerals and icons, which sit on a pale `stone-disc` circle; red marks rules and the ring
-around the photo deck. Errors never use red: they use ink and weight.
+Red fills the primary action (`on-red` text; hover `red-deep`). `red-ink` sets step numerals and
+icons at text size, never in a coloured disc. Red also marks the current nav link's underline and
+the "us" side of the share figures. Errors never use red: they use ink and weight.
 
 ### Neutral
-Grounds are white lit by limestone and pale sky-blue radial light (`.section-mist`, `.section-sage`,
-the hero). Text is `ink` (navy-black) or `ink-soft`.
+Grounds are flat: `paper` for the page, a `limestone` band (`.section-mist`, the footer) and a pale
+sky band (`.section-sage`). No gradients on grounds. Text is `ink` or `ink-soft`. Hairlines are
+`rule` on warm grounds, `rule-cool` on the sky band.
 
 ### Named Rules
 - **Nothing dark.** No dark sections or footers; the owner asked for light colors.
-- **Flat colour.** No gradients, shines or coloured glows on navy or red; depth comes from the neutral shadows.
+- **Flat colour.** No gradients, shines or coloured glows on navy or red. Only the illustrated
+  signs (sky, lawn, the lit face's lamp) use gradients, because they picture a place.
+- **Every colour is a token.** No colour literal past the `:root` block.
 
 ## Typography
 
-Besley, a Clarendon, set heavy and tight like routed park-sign lettering, in sentence case.
-Libre Franklin for text and controls. Numerals in prices and steps are Besley.
+Besley at weight 600 for every heading, set tight, sentence case, one colour (navy). Libre
+Franklin for text, labels and controls, at 400 and 600 only. Labels, captions and footer heads are
+the body face a step smaller, never tracked capitals. Numerals in prices and steps are Besley.
 
 ## Layout
 
-Content width 1320px. Sections alternate lit grounds. Photographs lead: a deck of prints in the
-home hero, strips, a mosaic, three prints beside each inner-page title.
+Content width 1240px. Two gaps only: `--gap` between a section's columns, `--grid-gap` between
+items in a grid. The home hero fills the first screen: headline and actions beside one photograph
+viewer, the three facts on a rule beneath. Inner banners put the title beside a photograph or a
+flat group of three.
 
 ## Elevation & Depth
 
-Three shadows, tinted navy, each an offset with a soft blur: `--shadow-s` (resting cards and
-chips), `--shadow-m` (photographs, panels), `--shadow-l` (the deck, hover, dialogs). Shadows are never red. Phones use tighter blurs.
+Flat. Surfaces separate by ground colour and 1px hairlines. One shadow (`--shadow-m`) is kept for
+things that float over the page: the open phone menu, dialogs and the sketcher's title bar.
 
 ## Shapes
 
-Pills for every control. Cards 22px, panels 34px. Photographs are rounded prints or sit under an
-arched top, the shape of a sign face, on a thin base line.
+Controls and photographs 4px; panels (the call card, the quote card, the note card, the sketcher
+stage) 6px. No pills, no arches on photographs.
 
 ## Components
 
-- **Buttons:** pills; solid red is primary, navy is secondary, white with a navy ring is tertiary. Hover lifts and deepens the colour.
-- **Photo deck:** stacked prints with white borders; the top one is dealt to the back.
-  Any number of cards (`{{@deck:sizes|id|...}}`); the home page holds 14, About 7.
-- **Step path:** the five steps in full (`steps-detail` partial): red numerals joined by a thin
-  line, one white card per step, a pale sky panel for the upgrade options.
-- **Call panel:** a phone button beside a white "Leave your number" card (`call` partial).
-- **Scene:** sky over lawn with a sun; holds the illustrated signs (`scripts/lib/sign-art.js`).
-- **Size picker:** a scene showing one size to scale beside a six-foot figure; cards carry every price.
-- **Steps:** white cards with red numerals, joined by arrows on pale limestone discs.
-- **Motion:** headline lines rise from masks; blocks arrive with a spring; hover lifts; no scroll listeners; all still under reduced motion.
+- **Buttons:** square-shouldered. Solid red is primary, solid navy is secondary, a navy outline is
+  tertiary. Hover deepens the colour; the trailing arrow nudges 3px. No lift, no shadow.
+- **Text link:** navy, 1px underline, a red arrow at text size.
+- **Photo viewer** (`{{@deck}}`): one photograph at a time with its name, count and two square
+  buttons beneath; the next photograph cross-fades in. It never turns by itself.
+- **Share figures:** "2%" and "100%" set in Besley at display size on two rules, the "us" rule red.
+- **Steps:** five columns, each a red numeral, a title and a line, on a navy rule; a numbered list
+  on phones. **Step path** (`steps-detail`): the same, one row per step, full detail.
+- **Points, ticks, promises, price lists, contact list:** rows on hairlines, no cards.
+- **Catalogue cards** (upgrades, shapes): picture, title, line, price on a rule; the title is the
+  link, stretched over the item.
+- **Chips:** 4px controls with a hairline; the chosen one is solid navy.
+- **Gallery:** a grid of photographs, each captioned beneath; filters are chips.
+- **Scene:** sky over lawn; holds the illustrated signs (`scripts/lib/sign-art.js`).
+- **Size picker:** a scene showing one size to scale beside a six-foot figure; a ruled list carries every price, the chosen row marked by a red edge.
+- **Motion:** one reveal on wide screens (a block settles 16px as it scrolls into view, hidden only
+  while the script runs); ease-out only; nothing listens to scroll; everything still under reduced
+  motion; phones get no reveal.

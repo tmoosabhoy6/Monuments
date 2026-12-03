@@ -222,12 +222,6 @@ function deck(arg = '') {
         </div>
       </div>`;
 }
-const SHAPES = ['arch', 'round', 'round'];
-function marquee(arg = '') {
-  const [dir, ...ids] = arg.split('|');
-  const item = (id, i, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}><figure class="mq-item frame-${SHAPES[i % SHAPES.length]}"><div class="frame-clip">${photo(`${id}|320px|${hidden ? 'deco' : ''}`)}</div><figcaption>${R.esc(photos[id].cap)}</figcaption></figure></li>`;
-  return `<div class="marquee marquee-${dir}" data-marquee><ul class="marquee-track">${ids.map((id, i) => item(id, i, false)).join('')}${ids.map((id, i) => item(id, i, true)).join('')}</ul></div>`;
-}
 // The owner's gallery photographs (2026-12-01). The owner's top picks lead, then the rest in the
 // order they were sent.
 const TOP_PICKS = ['townes-mount-hermon', 'hoffman-dimuzio', 'american-refining', 'gallatin-center', 'ryland-law', 'cvach-financial', 'chelten',
@@ -250,14 +244,8 @@ function galleryGrid() {
 const galleryFilters = () => `<div class="filters" role="group" aria-label="Filter photographs"><button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All <span class="chip-n">${GALLERY_ORDER.length}</span></button>` +
   GROUPS.map(([tag, label]) => `<button type="button" class="chip" data-filter="${tag}" aria-pressed="false">${label} <span class="chip-n">${GALLERY_ORDER.filter((id) => photos[id].tags.split(' ').includes(tag)).length}</span></button>`).join('') + `</div>`;
 
-// One hundred small tiles: the share of an ordinary sign shop's work that is monuments, and ours.
+// The share of an ordinary sign shop's work that is monuments.
 const shareTiles = (config.other_shops_share.match(/\d+/) || [])[0];
-function tiles(kind) {
-  const gold = kind === 'us' ? 100 : Number(shareTiles || 0);
-  let out = '';
-  for (let i = 0; i < 100; i++) out += `<i class="d${(i % 10) + Math.floor(i / 10)}${i < gold ? ' on' : ''}"></i>`;
-  return `<div class="tiles tiles-${kind}" aria-hidden="true">${out}</div>`;
-}
 
 // The same sign pictured five ways: nothing is set in stone until the proof is approved.
 const WAYS = [
@@ -304,13 +292,11 @@ function price(arg = '') {
 const SLOTS = {
   photo: (page, arg) => photo(arg),
   frame: (page, arg) => frame(arg),
-  marquee: (page, arg) => marquee(arg),
   deck: (page, arg) => deck(arg),
   prints: (page, arg) => `<div class="prints" aria-hidden="true">${arg.split('|').map((id) => photo(`${id}|280px|eager deco`)).join('')}</div>`,
   preload: (page, arg) => `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(arg.split('|')[0])}" imagesizes="${R.esc(arg.split('|')[1] || '100vw')}" fetchpriority="high">`,
   cap: (page, arg) => R.esc(photos[arg].cap),
-  tiles: (page, arg) => tiles(arg),
-  share_num: () => (shareTiles ? `<span data-count="${shareTiles}">${shareTiles}</span>%` : 'A sliver'),
+  share_num: () => (shareTiles ? `${shareTiles}%` : 'A sliver'),
   ways: () => ways(),
   sizer: () => sizer(),
   shape_art: (page, arg) => shapeArt(arg),
