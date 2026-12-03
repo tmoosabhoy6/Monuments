@@ -47,7 +47,8 @@ The visual system is recorded in `DESIGN.md`; product facts in `PRODUCT.md`.
 - `npm run og`: regenerate the Open Graph image
 - `npx wrangler dev`: run the site and the Worker locally.
 - `npm run deploy` (static assets, intended) or `npm run deploy:bundled` (Worker serves pages; see README).
-  Deploy only on the owner's instruction. A draft is live at https://monument-signs.tmoosabhoy6.workers.dev.
+  Every push to `main` deploys automatically (Cloudflare Workers Builds, set up by the owner), so
+  push to `main` only on the owner's instruction. A draft is live at https://monument-signs.tmoosabhoy6.workers.dev.
 
 ## Layout
 

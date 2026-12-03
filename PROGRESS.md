@@ -406,7 +406,11 @@ wordmark, both cut from the upscaled logo) in the header, 52px tall (40px or les
 stacked logo, as supplied, in the footer at 220px; AVIF at 1x/2x/3x with a WebP fallback. The
 favicon and apple-touch icon are the mark; `favicon.svg` is gone.
 Checks: 33/33 unit, 15/15 browser, rules, size (CSS 15.1 KB), accessibility audit (worst text pair
-6.63:1), scroll. Not deployed.
+6.63:1), scroll.
+Merged to `main` on the owner's instruction (eb40bc7). The owner has connected `main` to Cloudflare
+Workers Builds (build `npm run build`, deploy `npx wrangler deploy`, the static-asset setup), so the
+push deployed itself: build 33272cb5 succeeded, deployed 2026-12-03 13:12 UTC; the live draft serves
+the new logo, favicon and colors.
 
 ## Skills used (SPEC §13)
 
