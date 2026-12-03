@@ -159,7 +159,7 @@ test('drawing: the drawings pre-rendered in dist/ equal draw.js for the default 
 // ---------- config ----------
 test('config: unconfirmed values are listed and tokens resolve', () => {
   const list = unconfirmed(raw);
-  for (const p of ['business_name', 'pricing.sizes', 'pricing.deposit_percent', 'policies.warranty', 'questions[2].items[2].a']) assert.ok(list.includes(p), p);
+  for (const p of ['legal_name', 'pricing.sizes', 'pricing.deposit_percent', 'policies.warranty', 'questions[2].items[2].a']) assert.ok(list.includes(p), p);
   const t = tokensFrom(config);
   assert.equal(fillTokens('{{lead_time|cap}} from approval.', t), '4 to 6 weeks from approval.');
   assert.equal(fillTokens('Ask for. {{permit_statement}}', t), 'Ask for.');

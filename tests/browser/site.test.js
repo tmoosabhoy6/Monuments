@@ -127,7 +127,7 @@ test('the print sheet renders on one page', async () => {
   assert.equal(pages, 1, `the design sheet is ${pages} pages`);
   await page.emulateMedia({ media: 'print' });
   const sheet = await page.locator('[data-print-sheet]').textContent();
-  for (const s of ['Business Name', 'Alder Creek Homeowners', 'What this price covers', 'Your price', 'Total', 'Deposit today (50%)', 'Nothing is built until you approve your drawing.', '?d=']) {
+  for (const s of ['National Monument', 'Alder Creek Homeowners', 'What this price covers', 'Your price', 'Total', 'Deposit today (50%)', 'Nothing is built until you approve your drawing.', '?d=']) {
     assert.ok(sheet.includes(s), `print sheet has ${s}`);
   }
   assert.equal(await page.locator('[data-print-sheet] svg .dims').count(), 1, 'the drawing has its dimension lines');

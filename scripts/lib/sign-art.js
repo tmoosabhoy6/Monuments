@@ -5,7 +5,7 @@
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const n = (v) => Number(v.toFixed(2));
 
-export const PAINT = { green: '#1F4A3A', navy: '#1F3558', burgundy: '#6A2430', charcoal: '#2B3033', teal: '#1E5A5F', ivory: '#F5EFDD' };
+export const PAINT = { green: '#1F4A3A', navy: '#0E4979', burgundy: '#6A2430', charcoal: '#2B3033', teal: '#1E5A5F', ivory: '#F5EFDD' };
 const STONE = ['#CFC8B8', '#BDB5A3', '#DAD4C6', '#C6BCA8', '#B3AB99'];
 
 // The outline of a sign face between x0..x1, from its bottom yb up to its highest point yt.
@@ -39,7 +39,7 @@ function stones(x, y, w, h, seed) {
 // field (a PAINT key), letters (gold | ivory | green), lines (one or two), frame {x,y,w,h} to share a scale,
 // person (draw a six-foot figure at this x), dims (label the face width and height), label (alt text).
 export function signArt(o) {
-  const { uid, w = 72, h = 42, shape = 'arch', base = 'stone', pillars = 'none', field = 'green', letters = 'gold', lines = ['Your Name', 'Here'], frame = null, person = null, dims = null, label = '' } = o;
+  const { uid, w = 72, h = 42, shape = 'arch', base = 'stone', pillars = 'none', field = 'navy', letters = 'ivory', lines = ['Your Name', 'Here'], frame = null, person = null, dims = null, label = '' } = o;
   const bh = base === 'posts' ? 16 : Math.max(12, Math.round(h * 0.34));
   const x0 = -w / 2, x1 = w / 2, yb = -bh, yt = -(bh + h);
   const pw = pillars === 'none' ? 0 : Math.max(11, w * 0.17), ph = bh + h * 0.9;

@@ -261,8 +261,8 @@ function tiles(kind) {
 
 // The same sign pictured five ways: nothing is set in stone until the proof is approved.
 const WAYS = [
-  ['Flat top, on a base', { shape: 'flat', base: 'plain', pillars: 'none', field: 'green', letters: 'gold' }],
-  ['Arched, on a stone-look base', { shape: 'arch', base: 'stone', pillars: 'none', field: 'navy', letters: 'ivory' }],
+  ['Flat top, on a base', { shape: 'flat', base: 'plain', pillars: 'none', field: 'navy', letters: 'ivory' }],
+  ['Arched, on a stone-look base', { shape: 'arch', base: 'stone', pillars: 'none', field: 'green', letters: 'gold' }],
   ['Peaked, with pillars', { shape: 'peak', base: 'stone', pillars: 'flat', field: 'burgundy', letters: 'gold' }],
   ['Shouldered, on posts', { shape: 'shoulder', base: 'posts', pillars: 'none', field: 'ivory', letters: 'green' }],
   ['Arched, with peaked pillars', { shape: 'arch', base: 'stone', pillars: 'peak', field: 'teal', letters: 'gold' }],
@@ -274,7 +274,7 @@ function ways() {
   return `<div class="ways" data-ways><div class="ways-stage scene">${svgs}</div><div class="ways-picks" role="group" aria-label="Picture the same sign another way">${chips}</div></div>`;
 }
 // The four top shapes, each pictured.
-const shapeArt = (shape) => signArt({ uid: `s-${shape}`, w: 60, h: 36, shape, base: 'stone', field: 'green', letters: 'gold', lines: ['Your Name'], frame: { x: -44, y: -66, w: 88, h: 74 } });
+const shapeArt = (shape) => signArt({ uid: `s-${shape}`, w: 60, h: 36, shape, base: 'stone', field: 'navy', letters: 'ivory', lines: ['Your Name'], frame: { x: -44, y: -66, w: 88, h: 74 } });
 
 // Standard sizes, pictured to one scale beside a six-foot figure; the cards beside it carry every price.
 function sizer() {
@@ -404,7 +404,7 @@ for (const page of PAGES) {
     if (!(await exists(join(OUT, p)))) fail(`${page.out} references ${m[1]}, which is not in the build`);
   }
 }
-for (const u of [...moduleUrls, assetMap['css/site.css'], '/og.png', '/favicon.svg']) {
+for (const u of [...moduleUrls, assetMap['css/site.css'], '/og.png', '/brand/favicon.png', '/brand/logo-horizontal-2x.webp', '/brand/logo-stacked-2x.webp']) {
   if (!(await exists(join(OUT, u)))) fail(`missing ${u} in the build${u === '/og.png' ? ' (run npm run og)' : ''}`);
 }
 

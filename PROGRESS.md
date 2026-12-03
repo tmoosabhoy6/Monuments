@@ -380,6 +380,34 @@ repository root, with six numbered changes and the HDU text.
   Home, About, Process, Products, Pricing and Gallery at desktop and phone width. A call-back sent
   without a Turnstile token is refused (403), as designed; a real submission was not made.
 
+## National Monument brand and logo palette (owner, 2026-12-03)
+
+"This is the brand and logo, make this the color palette of her site as well. Make sure to upscale
+the logo image before adding it." The business is National Monument (`business_name`, now
+confirmed; `legal_name` takes the same value, unconfirmed). Green and gold are replaced by the logo's
+colors, sampled from the image:
+
+- Flag navy `#0E4979` (the NATIONAL wordmark): headings, ink accents, links, secondary buttons, the
+  current-page pill, money. Ink is navy-black `#13233A`, ink-soft `#4A5668`.
+- Flag red `#B3191F` (hover `#931419`, text `#A3161C`): the primary button (white text, 6.83:1),
+  step numerals, icons, rules, the ring around the photo deck. Errors still use ink and weight.
+- Limestone `#F7F0DC` (from the pillars) for warm grounds, the draft notice and the closing panel;
+  `#F4ECD6` discs behind icons. Pale sky blue (`#EEF3F9`, `#DCE7F3`) replaces the mint and leaf tints.
+  Shadows are tinted navy.
+- The illustrated signs default to a navy face with ivory lettering; the five-ways example leads
+  with it. The sketcher at `/design/` is unchanged (SPEC §6 to §9): its paints are product data and
+  its default face is still sign green. The Open Graph image (SPEC §11) is unchanged.
+
+Logo: the owner's 395×291 image is upscaled 4× with Real-ESRGAN (`RealESRGAN_x4plus`, run locally
+with PyTorch on CPU; the anime model flattened the stone texture), the white background removed
+(edge pixels un-blended from white, letter counters cleared), and trimmed. Masters and the scripts
+are in `brand/`. The site uses `src/static/brand/`: a horizontal lockup (the mark beside the
+wordmark, both cut from the upscaled logo) in the header, 52px tall (40px or less on phones); the
+stacked logo, as supplied, in the footer at 220px; AVIF at 1x/2x/3x with a WebP fallback. The
+favicon and apple-touch icon are the mark; `favicon.svg` is gone.
+Checks: 33/33 unit, 15/15 browser, rules, size (CSS 15.1 KB), accessibility audit (worst text pair
+6.63:1), scroll. Not deployed.
+
 ## Skills used (SPEC §13)
 
 - frontend-design (Anthropic): used for the build; its planning step skipped because SPEC §5–6

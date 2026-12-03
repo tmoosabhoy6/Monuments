@@ -2,8 +2,8 @@
   "draft": true,
 
   "site_url": { "value": "https://monument-signs.tmoosabhoy6.workers.dev", "confirmed": false },
-  "business_name": { "value": "Business Name", "confirmed": false },
-  "legal_name": { "value": "Business Name", "confirmed": false },
+  "business_name": { "value": "National Monument", "confirmed": true },
+  "legal_name": { "value": "National Monument", "confirmed": false },
   "phone": { "value": "(555) 010-0199", "confirmed": false },
   "email": { "value": "hello@example.com", "confirmed": false },
   "hours": { "value": "", "confirmed": false },

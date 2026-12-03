@@ -1,21 +1,20 @@
 ---
 colors:
-  sign-green: "#1F4A3A"
-  leaf-green: "#2C6B53"
-  night-green: "#0D2219"
-  gold: "#B8922E"
-  gold-light: "#E2C273"
-  gold-ink: "#775B12"
-  gold-deep: "#A6832A"
-  gold-disc: "#F6EBCB"
-  champagne: "#FBF2D8"
-  warm-white: "#FFFCF4"
-  mint: "#EEF6EF"
-  leaf-tint: "#DCEBDD"
-  sky: "#DCEEF6"
-  ink: "#12241C"
-  ink-soft: "#485A51"
-  rule: "#DDE5DE"
+  navy: "#0E4979"
+  navy-2: "#1A5C93"
+  navy-deep: "#0A3459"
+  red: "#B3191F"
+  red-deep: "#931419"
+  red-ink: "#A3161C"
+  limestone: "#F7F0DC"
+  stone-disc: "#F4ECD6"
+  warm-white: "#FFFDF8"
+  sky-pale: "#EEF3F9"
+  sky-tint: "#DCE7F3"
+  sky-line: "#A9C3DC"
+  ink: "#13233A"
+  ink-soft: "#4A5668"
+  rule: "#DCE3EC"
   white: "#FFFFFF"
 typography:
   display:
@@ -50,27 +49,35 @@ spacing:
 
 ## Overview
 
-Golden hour at the entrance. Sunlit photographs of finished signs, soft depth, and gold lettering
-on warm white. It replaces a flat white-and-sage look the owner found boring, and it refuses both
-the sign-shop template (stock hero, blocks of blue) and the minimal serif page.
+National Monument (owner, 2026-12-03). The palette is the logo's: flag navy and flag red on white,
+with the limestone of its pillars for warmth. Sunlit photographs of finished signs and soft depth.
+It refuses both the sign-shop template (stock hero, blocks of blue) and the minimal serif page; the
+red and blue stay in type, buttons and small marks, never full-bleed bands.
+
+## Logo
+
+The owner's logo, upscaled 4× (Real-ESRGAN) and cut out from its white ground (`brand/`). Header: a
+horizontal lockup, the mark beside the wordmark, 52px tall. Footer: the stacked logo as supplied,
+220px wide. Never recolored, stretched or set on a colored ground. Favicon: the mark alone.
 
 ## Colors
 
 ### Primary
-Sign green is ink, headings, the current-page pill and secondary actions. It is never a full-bleed ground.
+Navy is headings, links, money, the current-page pill and secondary actions. It is never a
+full-bleed ground.
 
 ### Secondary
-Gold is always a flat colour, never a metallic gradient or a glow (owner, 2026-11-28). Solid `gold`
-fills the primary action (hover `gold-deep`), rules, tiles and the step marks; `gold-ink` sets
-numerals and icons; icons sit on a pale `gold-disc` circle.
+Red is a flat colour. Solid `red` fills the primary action (white text; hover `red-deep`); `red-ink`
+sets step numerals and icons, which sit on a pale `stone-disc` circle; red marks rules and the ring
+around the photo deck. Errors never use red: they use ink and weight.
 
 ### Neutral
-Grounds are white lit by champagne and leaf-tint radial light (`.section-mist`, `.section-sage`, the
-hero). Text is `ink` or `ink-soft`; secondary text is tinted green, never grey.
+Grounds are white lit by limestone and pale sky-blue radial light (`.section-mist`, `.section-sage`,
+the hero). Text is `ink` (navy-black) or `ink-soft`.
 
 ### Named Rules
 - **Nothing dark.** No dark sections or footers; the owner asked for light colors.
-- **Flat gold.** No gold gradients, shines or coloured glows; depth comes from the neutral shadows.
+- **Flat colour.** No gradients, shines or coloured glows on navy or red; depth comes from the neutral shadows.
 
 ## Typography
 
@@ -84,23 +91,23 @@ home hero, strips, a mosaic, three prints beside each inner-page title.
 
 ## Elevation & Depth
 
-Three shadows, tinted green, each an offset with a soft blur: `--shadow-s` (resting cards and
-chips), `--shadow-m` (photographs, panels), `--shadow-l` (the deck, hover, dialogs). Shadows are never gold. Phones use tighter blurs.
+Three shadows, tinted navy, each an offset with a soft blur: `--shadow-s` (resting cards and
+chips), `--shadow-m` (photographs, panels), `--shadow-l` (the deck, hover, dialogs). Shadows are never red. Phones use tighter blurs.
 
 ## Shapes
 
 Pills for every control. Cards 22px, panels 34px. Photographs are rounded prints or sit under an
-arched top, the shape of a sign face, on a gilded base line.
+arched top, the shape of a sign face, on a thin base line.
 
 ## Components
 
-- **Buttons:** pills; solid gold is primary, green is secondary, white with a green ring is tertiary. Hover lifts and deepens the colour.
+- **Buttons:** pills; solid red is primary, navy is secondary, white with a navy ring is tertiary. Hover lifts and deepens the colour.
 - **Photo deck:** stacked prints with white borders; the top one is dealt to the back.
   Any number of cards (`{{@deck:sizes|id|...}}`); the home page holds 14, About 7.
-- **Step path:** the five steps in full (`steps-detail` partial): gilded numerals joined by a thin
-  gold line, one white card per step, a mint panel for the upgrade options.
+- **Step path:** the five steps in full (`steps-detail` partial): red numerals joined by a thin
+  line, one white card per step, a pale sky panel for the upgrade options.
 - **Call panel:** a phone button beside a white "Leave your number" card (`call` partial).
 - **Scene:** sky over lawn with a sun; holds the illustrated signs (`scripts/lib/sign-art.js`).
 - **Size picker:** a scene showing one size to scale beside a six-foot figure; cards carry every price.
-- **Steps:** white cards with gold numerals, joined by arrows on pale gold discs.
+- **Steps:** white cards with red numerals, joined by arrows on pale limestone discs.
 - **Motion:** headline lines rise from masks; blocks arrive with a spring; hover lifts; no scroll listeners; all still under reduced motion.
